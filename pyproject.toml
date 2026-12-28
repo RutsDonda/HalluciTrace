@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codecheck"
+description = "Checks AI-written Python code and proves each bug it reports."
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+data = ["datasets"]
+eval = ["lettucedetect==0.2.3", "datasets", "tqdm"]
+
+[tool.setuptools.dynamic]
+version = { attr = "codecheck.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "src" makes codecheck importable without installing; "." makes eval/ importable.
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
