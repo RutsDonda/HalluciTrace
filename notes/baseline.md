@@ -114,7 +114,32 @@ text shown is the predicted span with the highest confidence.
 
 In the text columns, the spaces at the start of each line are left out.
 
-## 5. Limits
+## 5. Checks against the published score
+
+Mine is 0.5077 span F1, published is 0.508: -0.0003, inside the rounding of the published
+value. These checks look for a pipeline bug anyway.
+
+1. **Rows.** `lettucedetect.jsonl` has 2,015 lines with 2,015 unique ids. They are exactly the
+   gold ids. All 2,015 gold rows have `split` = `test` and `dataset` = `lettucedetect-code-agent`.
+2. **Input.** `max_length` is 8192 in the `.meta.json`. `eval/predict.py` passes `row["prompt"]`
+   and `row["answer"]` to `predict_prompt` unchanged. In lettucedetect 0.2.3, `predict_prompt`
+   does not chunk. When the input is too long it cuts the prompt and never the answer
+   (`detectors/transformer.py`, `predict_prompt` and `_predict_single`).
+3. **Span offsets.** The prediction file keeps `start` and `end` but not the detector's `text`.
+   lettucedetect sets `text = answer[start:end]` from the same offsets (`transformer.py` lines
+   234 and 239), so the two are equal by construction. Ten predicted spans (the first span of
+   the first ten answers with one, `test-0` to `test-25`) were read as `answer[start:end]`, and
+   all fall on token edges (e.g. `test-24` [2525, 2546) = ` table.rename_columns`).
+4. **Pooling.** `eval/metrics.py` adds shared, gold and predicted characters over all answers
+   and divides once. An independent recount from character sets gives shared 77,966, gold
+   181,222, predicted 125,899, so P 0.619274, R 0.430224, F1 0.507722. That is the same as
+   `lettucedetect.json`. Averaging F1 per answer instead would give 0.374127, so the pooling
+   rule matters, and the code uses the pooled one.
+5. **Authors' script.** `scripts/evaluate_span_model.py` at LettuceDetect commit
+   `af01c274172b18125b788df22d925c570cb99777` exists but was not run: not measured. With no gap
+   to explain, its result could not change the conclusion.
+
+## 6. Limits
 
 - **One run, one model, one test split:** there is no error bar, so differences under about 0.001
   from the published scores cannot be called real.
