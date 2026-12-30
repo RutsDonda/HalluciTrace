@@ -1,0 +1,29 @@
+{
+  "model": "KRLabsOrg/lettucedect-v2-mmbert-base",
+  "model_revision": "e4b105921ef7e58340279ebd0b4d24af428ca197",
+  "max_length": 8192,
+  "status": "finished",
+  "gold": "data/code_agent_test.jsonl",
+  "limit": null,
+  "versions": {
+    "lettucedetect": "0.2.3",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "huggingface_hub": "1.33.0"
+  },
+  "python": "3.13.16",
+  "gpu": "Tesla T4",
+  "command": "python -m eval.predict --gold data/code_agent_test.jsonl --out /kaggle/working/results/lettucedetect.jsonl",
+  "git_commit": "c1819ab36171b7b6d219ca7b309dd942c2adbf84",
+  "started": "2026-12-30T11:46:56+00:00",
+  "finished": "2026-12-30T12:44:34+00:00",
+  "rows_in_file": 2015,
+  "rows_predicted_this_run": 2015,
+  "too_long": 441,
+  "too_long_share": 0.21885856079404467,
+  "seconds_load_model": 10.629366221999987,
+  "seconds_predict": 3447.067508563,
+  "seconds_total": 3457.696874785,
+  "seconds_per_row": 1.7107034781950372,
+  "predict_seconds_all_runs": 3447.067508563
+}

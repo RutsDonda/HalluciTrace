@@ -1,0 +1,10 @@
+{
+  "repo_id": "KRLabsOrg/lettucedetect-code-hallucination",
+  "subset": "lettucedetect-code-agent",
+  "revision": "7918f36fee755a8e15647a35e71653e6b321dda9",
+  "rows": {
+    "train": 16319,
+    "validation": 190,
+    "test": 2015
+  }
+}

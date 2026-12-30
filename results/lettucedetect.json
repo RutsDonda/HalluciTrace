@@ -1,0 +1,34 @@
+{
+  "scores": {
+    "span_precision": 0.6192741800967442,
+    "span_recall": 0.4302237035238547,
+    "span_f1": 0.5077217122892932,
+    "example_precision": 0.7949526813880127,
+    "example_recall": 0.7455621301775148,
+    "example_f1": 0.7694656488549617,
+    "mean_iou": 0.5808625151743237
+  },
+  "by_label": {
+    "fabricated_api": {
+      "answers": 259,
+      "span_recall": 0.45220864933711574,
+      "example_recall": 0.7258687258687259
+    },
+    "unrequested_change": {
+      "answers": 653,
+      "span_recall": 0.6611150674232157,
+      "example_recall": 0.8162327718223583
+    },
+    "wrong_implementation": {
+      "answers": 720,
+      "span_recall": 0.1638378399469351,
+      "example_recall": 0.7486111111111111
+    }
+  },
+  "rows": 2015,
+  "gold_rows": 2015,
+  "partial": false,
+  "command": "python -m eval.run --gold data/code_agent_test.jsonl --pred /kaggle/working/results/lettucedetect.jsonl --out /kaggle/working/results/lettucedetect.json",
+  "date": "2026-12-30T12:44:36+00:00",
+  "git_commit": "c1819ab36171b7b6d219ca7b309dd942c2adbf84"
+}

@@ -1,0 +1,34 @@
+{
+  "scores": {
+    "span_precision": 0.4400948991696323,
+    "span_recall": 0.6204013377926422,
+    "span_f1": 0.5149201943095074,
+    "example_precision": 0.7142857142857143,
+    "example_recall": 0.8333333333333334,
+    "example_f1": 0.7692307692307692,
+    "mean_iou": 0.7180466431059701
+  },
+  "by_label": {
+    "fabricated_api": {
+      "answers": 5,
+      "span_recall": 0.4666666666666667,
+      "example_recall": 0.8
+    },
+    "unrequested_change": {
+      "answers": 1,
+      "span_recall": 1.0,
+      "example_recall": 1.0
+    },
+    "wrong_implementation": {
+      "answers": 1,
+      "span_recall": 0.7317073170731707,
+      "example_recall": 1.0
+    }
+  },
+  "rows": 20,
+  "gold_rows": 2015,
+  "partial": true,
+  "command": "python -m eval.run --gold data/code_agent_test.jsonl --pred /kaggle/working/results/trial.jsonl --out /kaggle/working/results/trial.json --allow-partial",
+  "date": "2026-12-30T11:46:53+00:00",
+  "git_commit": "c1819ab36171b7b6d219ca7b309dd942c2adbf84"
+}
