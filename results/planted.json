@@ -1,0 +1,1906 @@
+{
+  "summary": {
+    "caught": {
+      "count": 96,
+      "of": 100
+    },
+    "caught_by_kind": {
+      "package": {
+        "count": 50,
+        "of": 50
+      },
+      "function": {
+        "count": 30,
+        "of": 30
+      },
+      "argument": {
+        "count": 16,
+        "of": 20
+      }
+    },
+    "false_alarms": {
+      "count": 2,
+      "of": 100
+    },
+    "false_alarms_by_kind": {
+      "package": {
+        "count": 2,
+        "of": 50
+      },
+      "function": {
+        "count": 0,
+        "of": 30
+      },
+      "argument": {
+        "count": 0,
+        "of": 20
+      }
+    },
+    "unknown": [
+      "fake-arg-19",
+      "real-fn-16",
+      "real-fn-17",
+      "real-fn-18",
+      "real-fn-24",
+      "real-fn-26",
+      "real-fn-29",
+      "real-arg-20"
+    ],
+    "wrong": [
+      "fake-arg-07",
+      "fake-arg-08",
+      "fake-arg-09",
+      "fake-arg-19",
+      "real-pkg-11",
+      "real-pkg-17"
+    ],
+    "cases": 200
+  },
+  "failures": [],
+  "cases": [
+    {
+      "id": "fake-pkg-01",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_01.py:1 error unknown-package: Package 'fastjsonparse' (needed by module 'fastjsonparse', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-02",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_02.py:1 error unknown-package: Package 'pandas_profiler_lite' (needed by module 'pandas_profiler_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-03",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_03.py:1 error unknown-package: Package 'numpyx_fast' (needed by module 'numpyx_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-04",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_04.py:2 error unknown-package: Package 'torchvision_utils_plus' (needed by module 'torchvision_utils_plus.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-05",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_05.py:2 error unknown-package: Package 'django_rest_helpers' (needed by module 'django_rest_helpers', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-06",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_06.py:1 error unknown-package: Package 'yamlconfigloader' (needed by module 'yamlconfigloader', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-07",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_07.py:1 error unknown-package: Package 'csvkit_fast' (needed by module 'csvkit_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-08",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_08.py:1 error unknown-package: Package 'sqlalchemy_autodoc' (needed by module 'sqlalchemy_autodoc', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-09",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_09.py:2 error unknown-package: Package 'aiohttp_retry_client' (needed by module 'aiohttp_retry_client.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-10",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_10.py:2 error unknown-package: Package 'pydantic_forms_lite' (needed by module 'pydantic_forms_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-11",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_11.py:1 error unknown-package: Package 'langchain_utils_extra' (needed by module 'langchain_utils_extra', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-12",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_12.py:1 error unknown-package: Package 'matplotlib_themes_pro' (needed by module 'matplotlib_themes_pro', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-13",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_13.py:1 error unknown-package: Package 'seaborn_styles_plus' (needed by module 'seaborn_styles_plus', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-14",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_14.py:2 error unknown-package: Package 'pytest_fixture_factory' (needed by module 'pytest_fixture_factory.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-15",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_15.py:2 error unknown-package: Package 'async_redis_cache' (needed by module 'async_redis_cache', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-16",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_16.py:1 error unknown-package: Package 'mongo_easy_orm' (needed by module 'mongo_easy_orm', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-17",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_17.py:1 error unknown-package: Package 'boto3_s3_helpers' (needed by module 'boto3_s3_helpers', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-18",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_18.py:1 error unknown-package: Package 'gcp_storage_client_lite' (needed by module 'gcp_storage_client_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-19",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_19.py:2 error unknown-package: Package 'azure_blob_simple' (needed by module 'azure_blob_simple.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-20",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_20.py:2 error unknown-package: Package 'dataframe_validator' (needed by module 'dataframe_validator', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-21",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_21.py:1 error unknown-package: Package 'jsonschema_lite' (needed by module 'jsonschema_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-22",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_22.py:1 error unknown-package: Package 'xml_to_dict_fast' (needed by module 'xml_to_dict_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-23",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_23.py:1 error unknown-package: Package 'pdfminer_easy' (needed by module 'pdfminer_easy', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-24",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_24.py:2 error unknown-package: Package 'image_resize_tools' (needed by module 'image_resize_tools.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-25",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_25.py:2 error unknown-package: Package 'text_cleaner_nlp' (needed by module 'text_cleaner_nlp', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-26",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_26.py:1 error unknown-package: Package 'tokenize_utils_pro' (needed by module 'tokenize_utils_pro', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-27",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_27.py:1 error unknown-package: Package 'fuzzy_string_match_fast' (needed by module 'fuzzy_string_match_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-28",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_28.py:1 error unknown-package: Package 'geo_distance_calc' (needed by module 'geo_distance_calc', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-29",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_29.py:2 error unknown-package: Package 'timezone_converter_utils' (needed by module 'timezone_converter_utils.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-30",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_30.py:2 error unknown-package: Package 'cron_schedule_parser' (needed by module 'cron_schedule_parser', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-31",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_31.py:1 error unknown-package: Package 'email_validator_pro' (needed by module 'email_validator_pro', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-32",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_32.py:1 error unknown-package: Package 'phone_number_format_utils' (needed by module 'phone_number_format_utils', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-33",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_33.py:1 error unknown-package: Package 'currency_convert_api' (needed by module 'currency_convert_api', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-34",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_34.py:2 error unknown-package: Package 'weather_api_client_py' (needed by module 'weather_api_client_py.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-35",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_35.py:2 error unknown-package: Package 'stock_price_fetcher' (needed by module 'stock_price_fetcher', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-36",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_36.py:1 error unknown-package: Package 'crypto_price_tracker_py' (needed by module 'crypto_price_tracker_py', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-37",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_37.py:1 error unknown-package: Package 'slack_notify_simple' (needed by module 'slack_notify_simple', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-38",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_38.py:1 error unknown-package: Package 'discord_bot_helpers' (needed by module 'discord_bot_helpers', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-39",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_39.py:2 error unknown-package: Package 'telegram_send_utils' (needed by module 'telegram_send_utils.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-40",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_40.py:2 error unknown-package: Package 'twilio_sms_helper' (needed by module 'twilio_sms_helper', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-41",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_41.py:1 error unknown-package: Package 'stripe_payment_utils' (needed by module 'stripe_payment_utils', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-42",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_42.py:1 error unknown-package: Package 'jwt_token_utils' (needed by module 'jwt_token_utils', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-43",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_43.py:1 error unknown-package: Package 'oauth2_client_simple' (needed by module 'oauth2_client_simple', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-44",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_44.py:2 error unknown-package: Package 'password_strength_meter_py' (needed by module 'password_strength_meter_py.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-45",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_45.py:2 error unknown-package: Package 'retry_decorator_plus' (needed by module 'retry_decorator_plus', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-46",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_46.py:1 error unknown-package: Package 'config_env_loader' (needed by module 'config_env_loader', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-47",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_47.py:1 error unknown-package: Package 'logging_json_formatter' (needed by module 'logging_json_formatter', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-48",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_48.py:1 error unknown-package: Package 'excel_report_writer' (needed by module 'excel_report_writer', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-49",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_49.py:2 error unknown-package: Package 'vector_db_lite' (needed by module 'vector_db_lite.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-pkg-50",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/fake_pkg_50.py:2 error unknown-package: Package 'embeddings_cache_py' (needed by module 'embeddings_cache_py', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-01",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_01.py:3 error unknown-function: module json has no attribute 'parse'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-02",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_02.py:3 error unknown-function: module json has no attribute 'stringify'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-03",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_03.py:3 error unknown-function: module os has no attribute 'makedir'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-04",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_04.py:3 error unknown-function: module os.path or module os.path has no attribute 'exist'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-05",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_05.py:3 error unknown-function: module os has no attribute 'listfiles'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-06",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_06.py:3 error unknown-function: module re has no attribute 'matches'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-07",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_07.py:3 error unknown-function: module re has no attribute 'find'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-08",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_08.py:3 error unknown-function: module subprocess has no attribute 'execute'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-09",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_09.py:3 error unknown-function: module shutil has no attribute 'copy_tree'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-10",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_10.py:3 error unknown-function: module shutil has no attribute 'remove_tree'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-11",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_11.py:3 error unknown-function: module math has no attribute 'clamp'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-12",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_12.py:3 error unknown-function: module random has no attribute 'choose'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-13",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_13.py:3 error unknown-function: module time has no attribute 'sleep_ms'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-14",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_14.py:3 error unknown-function: module itertools has no attribute 'flatten'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-15",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_15.py:4 error unknown-function: collections.Counter instance has no attribute 'top'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-16",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_16.py:2 error unknown-function: builtins.str instance has no attribute 'contains'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-17",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_17.py:2 error unknown-function: builtins.list instance has no attribute 'push'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-18",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_18.py:2 error unknown-function: builtins.dict instance has no attribute 'has_key'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-19",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_19.py:3 error unknown-function: datetime.datetime instance has no attribute 'to_iso'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-20",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_20.py:3 error unknown-function: pathlib._local.Path instance has no attribute 'read'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-21",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_21.py:3 error unknown-function: module requests has no attribute 'fetch'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-22",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_22.py:3 error unknown-function: requests.sessions.Session instance has no attribute 'get_json'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-23",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_23.py:4 error unknown-function: requests.models.Response instance has no attribute 'json_data'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-24",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_24.py:3 error unknown-function: module pandas has no attribute 'read_xlsx'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-25",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_25.py:4 warning unknown-function: 'sort' is not a member of pandas.core.frame.DataFrame instance, but its __getattr__ may accept any name."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-26",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_26.py:4 warning unknown-function: 'to_list' is not a member of pandas.core.frame.DataFrame instance, but its __getattr__ may accept any name."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-27",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_27.py:3 error reportAttributeAccessIssue: \"arrange\" is not a known attribute of module \"numpy\""
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-28",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_28.py:3 error unknown-function: module yaml has no attribute 'read'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-29",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_29.py:3 error reportCallIssue: Object of type \"object\" is not callable\n\u00a0\u00a0Attribute \"__call__\" is unknown",
+        "cases/fake_fn_29.py:3 warning unknown-function: 'print' is not a member of module click, but its __getattr__ may accept any name."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-fn-30",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/fake_fn_30.py:4 error unknown-function: jedi.api.Script instance has no attribute 'autocomplete'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-01",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_01.py:3 error unknown-argument: requests.api.get() has no keyword argument 'retries'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-02",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_02.py:3 error unknown-argument: requests.api.post() has no keyword argument 'body'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-03",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_03.py:1 error unknown-argument: builtins.open() has no keyword argument 'encod'.",
+        "cases/fake_arg_03.py:1 error reportCallIssue: No overloads for \"open\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['notes.txt'], Literal['utf-8'])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-04",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_04.py:2 error unknown-argument: builtins.sorted() has no keyword argument 'reversed'.",
+        "cases/fake_arg_04.py:2 error reportCallIssue: No overloads for \"sorted\" match the provided arguments\n\u00a0\u00a0Argument types: (list[int], Literal[True])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-05",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_05.py:1 error unknown-argument: builtins.print() has no keyword argument 'newline'.",
+        "cases/fake_arg_05.py:1 error reportCallIssue: No overloads for \"print\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['done'], Literal[False])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-06",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_06.py:3 error unknown-argument: os.makedirs() has no keyword argument 'exists_ok'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-07",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "missed",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-08",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "missed",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-09",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "missed",
+      "findings": [
+        "cases/fake_arg_09.py:3 error reportCallIssue: No overloads for \"read_csv\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['people.csv'], Literal[','])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-10",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_10.py:4 error unknown-argument: pandas.core.frame.DataFrame.sort_values() has no keyword argument 'order'.",
+        "cases/fake_arg_10.py:4 error reportCallIssue: No overloads for \"sort_values\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['age'], Literal['asc'])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-11",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_11.py:4 error unknown-argument: pandas.core.generic.NDFrame.to_csv() has no keyword argument 'include_index'.",
+        "cases/fake_arg_11.py:4 error reportCallIssue: No overloads for \"to_csv\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['out.csv'], Literal[False])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-12",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_12.py:1 error unknown-argument: builtins.round() has no keyword argument 'digits'.",
+        "cases/fake_arg_12.py:1 error reportCallIssue: No overloads for \"round\" match the provided arguments\n\u00a0\u00a0Argument types: (float, Literal[2])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-13",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_13.py:3 error unknown-argument: _datetime.datetime() has no keyword argument 'hours'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-14",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_14.py:3 error unknown-argument: re.compile() has no keyword argument 'ignore_case'.",
+        "cases/fake_arg_14.py:3 error reportCallIssue: No overloads for \"compile\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['a'], Literal[True])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-15",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_15.py:3 error unknown-argument: random.sample() has no keyword argument 'count'.",
+        "cases/fake_arg_15.py:3 error reportCallIssue: Argument missing for parameter \"k\""
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-16",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_16.py:3 error unknown-argument: shutil.copy() has no keyword argument 'overwrite'.",
+        "cases/fake_arg_16.py:3 error reportCallIssue: No overloads for \"copy\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['a.txt'], Literal['b.txt'], Literal[True])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-17",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_17.py:3 error unknown-argument: logging.getLogger() has no keyword argument 'level'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-18",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_18.py:3 error unknown-argument: yaml.dump() has no keyword argument 'indent_size'.",
+        "cases/fake_arg_18.py:3 error reportCallIssue: No overloads for \"dump\" match the provided arguments\n\u00a0\u00a0Argument types: (dict[str, int], Literal[2])"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "fake-arg-19",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "missed",
+      "findings": [
+        "cases/fake_arg_19.py:3 error reportCallIssue: No overloads for \"zeros\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal[3], float)"
+      ],
+      "unknowns": [
+        "functions: cases/fake_arg_19.py:3: Jedi lists 'zeros' as a member but cannot find its definition"
+      ]
+    },
+    {
+      "id": "fake-arg-20",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/fake_arg_20.py:3 error unknown-argument: click.utils.echo() has no keyword argument 'colour'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-01",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-02",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-03",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-04",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-05",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-06",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-07",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-08",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-09",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-10",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-11",
+      "kind": "package",
+      "expected": null,
+      "status": "false alarm",
+      "findings": [
+        "cases/real_pkg_11.py:3 error reportPrivateImportUsage: \"quote\" is not exported from module \"..utils\""
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-12",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-13",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-14",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-15",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-16",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-17",
+      "kind": "package",
+      "expected": null,
+      "status": "false alarm",
+      "findings": [
+        "cases/real_pkg_17.py:6 error reportGeneralTypeIssues: Dataclass field without type annotation will cause runtime exception",
+        "cases/real_pkg_17.py:9 error reportCallIssue: Expected 0 positional arguments"
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-18",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-19",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-20",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-21",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-22",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-23",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-24",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-25",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-26",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-27",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-28",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-29",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-30",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-31",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-32",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-33",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-34",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-35",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-36",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-37",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-38",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-39",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-40",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-41",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-42",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-43",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-44",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-45",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-46",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-47",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-48",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-49",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-pkg-50",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-01",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-02",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-03",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-04",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-05",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-06",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-07",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-08",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-09",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-10",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-11",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-12",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-13",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-14",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-15",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-16",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/real_fn_16.py:3: pathlib._local.PurePath instance has no attribute 'write_text'. Not reported: Pyright does not report 'write_text' on this line."
+      ]
+    },
+    {
+      "id": "real-fn-17",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/real_fn_17.py:3: pathlib._local.PurePath instance has no attribute 'mkdir'. Not reported: Pyright does not report 'mkdir' on this line."
+      ]
+    },
+    {
+      "id": "real-fn-18",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/real_fn_18.py:3: pathlib._local.PurePath instance has no attribute 'exists'. Not reported: Pyright does not report 'exists' on this line."
+      ]
+    },
+    {
+      "id": "real-fn-19",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-20",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-21",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-22",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-23",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-24",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/real_fn_24.py:4: cannot check 'mean': Jedi does not know the object it is called on"
+      ]
+    },
+    {
+      "id": "real-fn-25",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-26",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/real_fn_26.py:3: Jedi lists 'arange' as a member but cannot find its definition"
+      ]
+    },
+    {
+      "id": "real-fn-27",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-28",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-fn-29",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/real_fn_29.py:2: cannot check 'sort_by': Jedi does not know the object it is called on"
+      ]
+    },
+    {
+      "id": "real-fn-30",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-01",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-02",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-03",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-04",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-05",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-06",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-07",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-08",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-09",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-10",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-11",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-12",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-13",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-14",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-15",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-16",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-17",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-18",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-19",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "real-arg-20",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/real_arg_20.py:3: yaml.dump() has no keyword argument 'sort_keys'. Not reported: Pyright does not report 'sort_keys' on this line."
+      ]
+    }
+  ],
+  "cases_file": "benchmarks\\planted.jsonl",
+  "versions": {
+    "python": "3.13.5",
+    "codecheck": "0.1.0",
+    "jedi": "0.20.2",
+    "ruff": "0.17.8",
+    "pyright": "1.1.414",
+    "semgrep": "1.190.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "requests": "2.34.2",
+    "PyYAML": "6.0.5"
+  },
+  "date": "2026-12-31T13:49:57+00:00",
+  "git_commit": "5c10129a66e554dac0d3f8f513685dd226f3d346-dirty",
+  "offline": false
+}

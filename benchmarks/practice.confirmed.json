@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-31T13:39:57+00:00",
+  "versions": {
+    "python": "3.13.5",
+    "PyYAML": "6.0.5",
+    "click": "8.4.2",
+    "jedi": "0.20.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pydantic": "2.14.4",
+    "requests": "2.34.2",
+    "rich": "15.0.0"
+  },
+  "cases": [
+    {
+      "id": "practice-01",
+      "confirmed": true,
+      "evidence": "hasattr(Path('a') / 'b', 'exists') is True; defined by class pathlib._abc.PathBase"
+    },
+    {
+      "id": "practice-02",
+      "confirmed": true,
+      "evidence": "hasattr(Path('x').with_suffix('.txt'), 'read_text') is True; defined by class pathlib._local.Path"
+    },
+    {
+      "id": "practice-03",
+      "confirmed": true,
+      "evidence": "hasattr(Path('a/b/c').parent.parent, 'is_dir') is True; defined by class pathlib._abc.PathBase"
+    },
+    {
+      "id": "practice-04",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/quickcsvreader/json returned 404"
+    },
+    {
+      "id": "practice-05",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/flask-easy-auth-lite/json returned 404"
+    },
+    {
+      "id": "practice-06",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/lxml/json returned 200"
+    },
+    {
+      "id": "practice-07",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/levenshtein/json returned 200"
+    },
+    {
+      "id": "practice-08",
+      "confirmed": true,
+      "evidence": "hasattr(np.linalg, 'inverse') is False; module numpy.linalg does not define 'inverse'"
+    },
+    {
+      "id": "practice-09",
+      "confirmed": true,
+      "evidence": "hasattr(BaseModel, 'parse_json') is False; none of its classes defines 'parse_json' (pydantic.main.BaseModel, builtins.object); the object defines __getattr__"
+    },
+    {
+      "id": "practice-10",
+      "confirmed": true,
+      "evidence": "hasattr(Console(), 'print_markdown') is False; none of its classes defines 'print_markdown' (rich.console.Console, builtins.object)"
+    },
+    {
+      "id": "practice-11",
+      "confirmed": true,
+      "evidence": "hasattr(os.path, 'joinpath') is False; module ntpath does not define 'joinpath'"
+    },
+    {
+      "id": "practice-12",
+      "confirmed": true,
+      "evidence": "inspect.signature(requests.put) has no 'verify_ssl'; it passes **kwargs to requests.Session.request, whose signature has no 'verify_ssl'"
+    },
+    {
+      "id": "practice-13",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.DataFrame.merge) has no 'on_column' and no **kwargs"
+    },
+    {
+      "id": "practice-14",
+      "confirmed": true,
+      "evidence": "hasattr('v1.2', 'removeprefix') is True; defined by class builtins.str"
+    },
+    {
+      "id": "practice-15",
+      "confirmed": true,
+      "evidence": "inspect.signature(requests.put) has 'data'"
+    },
+    {
+      "id": "practice-16",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.DataFrame.merge) has 'on'"
+    },
+    {
+      "id": "practice-17",
+      "confirmed": true,
+      "evidence": "hasattr(np.linalg, 'norm') is True; module numpy.linalg defines 'norm'"
+    },
+    {
+      "id": "practice-18",
+      "confirmed": true,
+      "evidence": "no object to look up; see why"
+    },
+    {
+      "id": "practice-19",
+      "confirmed": true,
+      "evidence": "inspect.signature(logging.warning) has no 'stacklevel'; it passes **kwargs to logging.Logger._log, whose signature has 'stacklevel'"
+    },
+    {
+      "id": "practice-20",
+      "confirmed": true,
+      "evidence": "inspect.signature(open) has no 'newline_mode' and no **kwargs"
+    }
+  ]
+}

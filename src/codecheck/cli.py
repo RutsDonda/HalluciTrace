@@ -15,7 +15,7 @@ from codecheck.changed import ChangedCode, analyse
 from codecheck.diff import ChangedFile, GitError
 from codecheck.finding import CheckResult, Finding
 from codecheck.functions import check_calls
-from codecheck.merge import merge
+from codecheck.merge import confirm_with_pyright, merge
 from codecheck.packages import PyPI, check_imports, check_requirements
 
 # Control characters (keeping tab and newline) and the marks that reverse text direction.
@@ -59,6 +59,7 @@ def main(argv: Sequence[str] | None = None, pypi: PyPI | None = None) -> int:
     if pypi is None:
         pypi = PyPI(fetch=no_network if args.offline else packages.http_get)
     results = run_checks(_tasks(root, sources, dependencies, python, pypi))
+    results["functions"] = confirm_with_pyright(results["functions"], results["pyright"])
     findings = merge(results.values(), {change.path: change.lines for change in changes})
     seconds = time.perf_counter() - started
     if args.json:

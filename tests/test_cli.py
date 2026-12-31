@@ -200,6 +200,25 @@ def test_end_to_end_reports_package_function_and_sql(
     assert code == 1
 
 
+def test_end_to_end_path_methods_are_not_false_alarms(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Jedi reads Path / str, .parent and .with_suffix() as PurePath, which has no file methods.
+    code = (
+        "from pathlib import Path\n\n"
+        '(Path("build") / "out.txt").write_text("done")\n'
+        'Path("a/b").parent.mkdir(parents=True, exist_ok=True)\n'
+        'print(Path("x").with_suffix(".txt").read_text())\n'
+    )
+    (repo / "paths.py").write_text(code, encoding="utf-8")
+    argv = ["diff", "--repo", str(repo), "--python", sys.executable, "--offline", "--json"]
+    code_returned = main(argv)
+    report = json.loads(capsys.readouterr().out)
+    assert report["findings"] == []
+    assert len([u for u in report["unknowns"] if "Not reported: Pyright" in u]) == 3
+    assert code_returned == 0
+
+
 def test_end_to_end_clean_change_without_project_python(
     repo: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

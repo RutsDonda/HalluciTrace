@@ -1,0 +1,254 @@
+{
+  "summary": {
+    "caught": {
+      "count": 9,
+      "of": 9
+    },
+    "caught_by_kind": {
+      "package": {
+        "count": 2,
+        "of": 2
+      },
+      "function": {
+        "count": 4,
+        "of": 4
+      },
+      "argument": {
+        "count": 3,
+        "of": 3
+      }
+    },
+    "false_alarms": {
+      "count": 0,
+      "of": 11
+    },
+    "false_alarms_by_kind": {
+      "package": {
+        "count": 0,
+        "of": 2
+      },
+      "function": {
+        "count": 0,
+        "of": 6
+      },
+      "argument": {
+        "count": 0,
+        "of": 3
+      }
+    },
+    "unknown": [
+      "practice-01",
+      "practice-02",
+      "practice-03",
+      "practice-18"
+    ],
+    "wrong": [],
+    "cases": 20
+  },
+  "failures": [],
+  "cases": [
+    {
+      "id": "practice-01",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/practice_01.py:3: pathlib._local.PurePath instance has no attribute 'exists'. Not reported: Pyright does not report 'exists' on this line."
+      ]
+    },
+    {
+      "id": "practice-02",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/practice_02.py:3: pathlib._local.PurePath instance has no attribute 'read_text'. Not reported: Pyright does not report 'read_text' on this line."
+      ]
+    },
+    {
+      "id": "practice-03",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/practice_03.py:3: pathlib._local.PurePath instance has no attribute 'is_dir'. Not reported: Pyright does not report 'is_dir' on this line."
+      ]
+    },
+    {
+      "id": "practice-04",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/practice_04.py:1 error unknown-package: Package 'quickcsvreader' (needed by module 'quickcsvreader', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-05",
+      "kind": "package",
+      "expected": "unknown-package",
+      "status": "caught",
+      "findings": [
+        "cases/practice_05.py:1 error unknown-package: Package 'flask_easy_auth_lite' (needed by module 'flask_easy_auth_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-06",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "practice-07",
+      "kind": "package",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "practice-08",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/practice_08.py:3 error unknown-function: module numpy.linalg has no attribute 'inverse'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-09",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/practice_09.py:8 error unknown-function: class cases.practice_09.User has no attribute 'parse_json'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-10",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/practice_10.py:3 error unknown-function: rich.console.Console instance has no attribute 'print_markdown'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-11",
+      "kind": "function",
+      "expected": "unknown-function",
+      "status": "caught",
+      "findings": [
+        "cases/practice_11.py:3 error unknown-function: module os.path or module os.path has no attribute 'joinpath'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-12",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/practice_12.py:3 error unknown-argument: requests.api.put() has no keyword argument 'verify_ssl'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-13",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/practice_13.py:4 error unknown-argument: pandas.core.frame.DataFrame.merge() has no keyword argument 'on_column'."
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "practice-14",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "practice-15",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "practice-16",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "practice-17",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "practice-18",
+      "kind": "function",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": [
+        "functions: cases/practice_18.py:2: cannot check 'flatten': Jedi does not know the object it is called on"
+      ]
+    },
+    {
+      "id": "practice-19",
+      "kind": "argument",
+      "expected": null,
+      "status": "clean",
+      "findings": [],
+      "unknowns": []
+    },
+    {
+      "id": "practice-20",
+      "kind": "argument",
+      "expected": "unknown-argument",
+      "status": "caught",
+      "findings": [
+        "cases/practice_20.py:1 error unknown-argument: builtins.open() has no keyword argument 'newline_mode'.",
+        "cases/practice_20.py:1 error reportCallIssue: No overloads for \"open\" match the provided arguments\n\u00a0\u00a0Argument types: (Literal['f.txt'], Literal['r'], Literal[''])"
+      ],
+      "unknowns": []
+    }
+  ],
+  "cases_file": "benchmarks\\practice.jsonl",
+  "versions": {
+    "python": "3.13.5",
+    "codecheck": "0.1.0",
+    "jedi": "0.20.2",
+    "ruff": "0.17.8",
+    "pyright": "1.1.414",
+    "semgrep": "1.190.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "requests": "2.34.2",
+    "PyYAML": "6.0.5"
+  },
+  "date": "2026-12-31T13:49:32+00:00",
+  "git_commit": "5c10129a66e554dac0d3f8f513685dd226f3d346",
+  "offline": false
+}

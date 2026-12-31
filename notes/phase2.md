@@ -1,0 +1,129 @@
+# Phase 2 benchmark: planted hallucinations
+
+`benchmarks/planted.jsonl` holds 200 cases: 100 with an invented package, function or keyword
+argument, and 100 real ones with the same mix. `eval/planted.py` writes them into temporary Git
+repositories and runs the same code as `codecheck diff --json` on them.
+
+## Results
+
+One run of the 200 cases, saved in `results/planted.json`.
+
+| | Result |
+|---|---|
+| Invented cases caught | **96 of 100** |
+| packages | 50 of 50 |
+| functions | 30 of 30 |
+| keyword arguments | 16 of 20 |
+| False alarms on real cases | **2 of 100** (2 of 50 packages, 0 of 30 functions, 0 of 20 arguments) |
+| Cases marked unknown | 8 (`fake-arg-19`, `real-fn-16`, `real-fn-17`, `real-fn-18`, `real-fn-24`, `real-fn-26`, `real-fn-29`, `real-arg-20`) |
+| Checks that failed | 0 |
+
+Run on 2026-12-31T13:49:57Z, code at commit `5c10129` (recorded as `5c10129…-dirty`: the only
+uncommitted file was `results/planted-practice.json`, written just before; no code had changed).
+Python 3.13.5, codecheck 0.1.0, jedi 0.20.2, ruff 0.17.8, pyright 1.1.414, semgrep 1.190.0,
+pandas 3.1.2, numpy 2.5.5, requests 2.34.2, PyYAML 6.0.5. PyPI was asked live.
+
+These numbers come from cases we wrote ourselves, so they show which mistakes codecheck can and
+cannot catch. They are not a measure of how often it catches mistakes in real AI-written code.
+
+## How the benchmark was built
+
+- **Each case** has `id`, `kind` (package, function or argument), `code`, `line`, `expected`
+  (the rule that must be reported, or null for a real case) and `why`. Package cases also name
+  the PyPI project (`package`). Function and argument cases name the `library` and a `target`,
+  which `benchmarks/confirm.py` uses. A few real cases have `files` (modules in the same
+  repository) and one has a `path` inside a package, for a relative import.
+- **Written first.** All 200 cases, and 20 separate practice cases (`benchmarks/practice.jsonl`),
+  were written before codecheck ran on any of them.
+- **Confirmed without codecheck** by `benchmarks/confirm.py`, saved with the date and library
+  versions in `benchmarks/*.confirmed.json` (2026-12-31T13:38:28Z):
+  - Every invented package: `GET https://pypi.org/pypi/NAME/json` returned 404. None was installed.
+  - Every real package: its PyPI project returned 200, or the module is in the standard library or
+    in the case's own files. For renamed imports (cv2 → opencv-python and others), the link
+    between import name and project is from the projects' documentation.
+  - Every invented function: `hasattr` is False on the real object, and none of the classes it
+    inherits from defines the name (or the module does not), in the installed version.
+  - Every invented argument: `inspect.signature` of the real callable has no such parameter. When
+    it takes `**kwargs`, the signature of the class that finally receives them was checked too
+    (for example `requests.get` → `requests.Session.request`, `json.dumps` → `json.JSONEncoder`).
+  - Real functions and arguments were confirmed the same way, the other way round.
+- **Scoring.** An invented case is caught only when its expected rule is reported on its line,
+  as the finding's own rule or in a proof joined into it. A real case is a false alarm when any
+  finding at all is reported in its files.
+- **Invented on purpose.** AGENTS.md says never to invent a package or function. These are
+  invented as test inputs only, each confirmed not to exist; they are never claimed to be real.
+
+## The bug fixed with the practice cases
+
+Before the benchmark ran, codecheck reported real code such as `(root / "a.txt").write_text(...)`
+as an error. That was found when codecheck was run on this repository. The first practice run
+showed the same 3 false alarms (practice-01 to 03).
+
+- **Cause:** typeshed types `Path / str`, `Path.parent` and `with_suffix()` as returning `Self`.
+  Jedi 0.20.2 reads `Self` as the class that defines the method, so it sees a `PurePath`, which
+  has no `write_text`, `mkdir` or `exists`.
+- **Fix:** an error from the functions check is now reported only when Pyright, which reads
+  `Self` correctly, reports the same name on the same line. For a wrong keyword argument, a
+  Pyright call error that names the called function also counts, because with overloads Pyright
+  names the function, not the argument (found with practice-20, `open(newline_mode=...)`).
+  Without that agreement, or when Pyright did not run, the call becomes unknown.
+- **Practice results:** 9 of 9 caught and 3 of 11 false alarms before the fix; 9 of 9 and 0 of
+  11 after it (`results/planted-practice.json`). No case was changed.
+
+## Every miss
+
+| Case | Code | Why it was missed |
+|---|---|---|
+| `fake-arg-07` | `json.dumps({"a": 1}, pretty=True)` | `json.dumps` takes `**kw` and passes it to `JSONEncoder`. The functions check never reports a keyword that `**kwargs` may accept, and the typeshed stub declares `**kwds: Any`, so Pyright accepts it too. It fails only at run time (TypeError). |
+| `fake-arg-08` | `json.loads(text, strict_mode=True)` | The same: `**kw` goes to `JSONDecoder`, and both tools accept it. |
+| `fake-arg-09` | `pd.read_csv("people.csv", seperator=",")` | pandas 3.1.2 types its `**kwds` as `Unpack[_read_shared[...]]` (a list of allowed keywords, PEP 692). Jedi reads that as plain `**kwargs` and accepts any keyword. Pyright understood it and reported `reportCallIssue` on the right line, but with its own rule, so it does not count as caught. |
+| `fake-arg-19` | `np.zeros(3, fill_value=0.0)` | numpy 2.5.5's stubs define `zeros` with Python 3.12 generic syntax (`def zeros[DTypeT: np.dtype](...)`, 78 functions in `multiarray.pyi` alone). Jedi cannot find that definition, so the call is unknown. Pyright again reported `reportCallIssue` with its own rule. |
+
+So 2 of the 4 misses (`fake-arg-09`, `fake-arg-19`) were still shown to the user as Pyright
+errors on the right line; the other 2 pass through `**kwargs` and no checker caught them.
+
+## Every false alarm
+
+| Case | Code | What was reported | Why |
+|---|---|---|---|
+| `real-pkg-11` | `requests.utils.quote("a b")` | pyright `reportPrivateImportUsage`: "quote" is not exported from `requests.utils` | It works: `requests.utils` imports `quote` from `requests.compat`, which takes it from `urllib.parse`. Pyright reports a name that a module uses but does not re-export. This is a style rule, not a bug. |
+| `real-pkg-17` | `@attr.s` class with `x = attr.ib()`, then `Point(1)` | pyright `reportGeneralTypeIssues` (field without a type annotation) and `reportCallIssue` (expected 0 positional arguments) | It works: attrs' classic API does not need annotations. Pyright treats `attr.s` as a dataclass transform, which does. Both errors are Pyright's mistake. |
+
+Neither came from the hallucination checks (packages, functions, Semgrep). Both are Pyright
+type errors on correct code.
+
+## Every unknown
+
+| Case | Why it is unknown |
+|---|---|
+| `real-fn-16`, `real-fn-17`, `real-fn-18` | The `Path` / `Self` problem above. The functions check said "no such method"; Pyright did not agree, so nothing was reported. Without the fix these 3 would have been false alarms. |
+| `real-arg-20` | `yaml.dump(data, sort_keys=False)` is correct. The functions check said `yaml.dump` has no `sort_keys`; Pyright did not agree. Without the fix this would have been a false alarm too. |
+| `real-fn-24` | `frame.age.mean()`: `frame.age` is a column reached as an attribute, which Jedi cannot know. |
+| `real-fn-29` | `rows.sort_by(...)` on an untyped argument: nothing can say what `rows` is. |
+| `real-fn-26`, `fake-arg-19` | numpy's new generic stub syntax (see the misses): Jedi cannot find `arange` or `zeros`. |
+
+## What this shows
+
+- **Invented packages and functions were all caught** (80 of 80), each with proof: the PyPI
+  address and status, or the library, version and member list.
+- **Keyword arguments are the weak spot** (16 of 20). Anything passed through `**kwargs` is
+  invisible to the functions check, and new typing features (PEP 692 `Unpack`, PEP 695 generics)
+  are not understood by Jedi 0.20.2.
+- **Jedi alone gave wrong errors** (the `Self` problem, `yaml.dump`). Requiring Pyright's
+  agreement removed them; the cost is that a mistake only Jedi sees is now unknown.
+- **The 2 false alarms are Pyright's**, on correct code. If Pyright is kept for general type
+  errors, some of those will reach users. Limiting it to a list of rules would be a decision for
+  a later task.
+
+## Rerun
+
+```bash
+pip install -e ".[dev]"          # so eval/planted.py uses this checkout's codecheck
+python -m eval.planted           # writes results/planted.json
+python -m eval.planted --cases benchmarks/practice.jsonl --out results/planted-practice.json
+python benchmarks/confirm.py benchmarks/planted.jsonl benchmarks/practice.jsonl
+```
+
+`eval/planted.py` imports the installed `codecheck`. An editable install made from another
+checkout would run that checkout's code instead; check with
+`python -c "import codecheck; print(codecheck.__file__)"`.
