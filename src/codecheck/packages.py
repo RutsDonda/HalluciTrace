@@ -70,11 +70,15 @@ class Answer:
 
 @dataclass(frozen=True)
 class Need:
-    """A package that one line needs. `where` and `caveat` finish the message."""
+    """A package that one line needs. `where` and `caveat` finish the message.
+
+    `subject` is the name as the line writes it: the imported module, or the requirement.
+    """
 
     file: str
     line: int
     package: str
+    subject: str
     where: str
     caveat: str = ""
 
@@ -249,7 +253,7 @@ def _need(file: str, item: Import) -> Need:
     top = item.module.split(".")[0]
     package = load_import_names().get(top)
     where = f"(needed by module {item.module!r}, which is not installed or in the repository)"
-    return Need(file, item.line, package or top, where, "" if package else CAVEAT)
+    return Need(file, item.line, package or top, item.module, where, "" if package else CAVEAT)
 
 
 def site_packages(python: Path) -> tuple[Path, ...]:
@@ -351,7 +355,7 @@ def check_requirements(file: str, text: str, lines: AbstractSet[int], pypi: PyPI
     except tomllib.TOMLDecodeError as error:
         return CheckResult(unknowns=(f"{file}: cannot read it as TOML: {error}",))
     where = f"(listed in {file})"
-    return _check([Need(file, line, name, where) for line, name in found], pypi)
+    return _check([Need(file, line, name, name, where) for line, name in found], pypi)
 
 
 def _added_requirements(file: str, text: str, lines: AbstractSet[int]) -> Iterator[tuple[int, str]]:
@@ -460,4 +464,6 @@ def _new_package(need: Need, name: str, answer: Answer, said: str, pypi: PyPI) -
 
 
 def _finding(need: Need, rule: str, severity: Severity, message: str, proof: str) -> Finding:
-    return Finding(need.file, need.line, need.line, CHECK, rule, severity, message, proof)
+    return Finding(
+        need.file, need.line, need.line, CHECK, rule, severity, message, proof, None, need.subject
+    )
