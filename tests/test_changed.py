@@ -1,4 +1,5 @@
 import jedi
+import pytest
 
 from codecheck.changed import Call, Function, Import, analyse
 
@@ -156,6 +157,45 @@ def test_syntax_error_is_flagged_and_other_calls_still_found() -> None:
     result = analyse(source, ALL)
     assert result.has_syntax_error is True
     assert Call(4, 0, ("sep",)) in result.calls
+
+
+AFTER_DELETION = """\
+def outer():
+    a = 1
+    def inner():
+        b = 2
+        return b
+    return inner
+
+
+x = load()
+"""
+
+
+def test_deletion_inside_a_function_marks_it_changed() -> None:
+    names = [f.name for f in analyse(AFTER_DELETION, frozenset(), {1}).functions]
+    assert names == ["outer"]
+
+
+def test_deletion_inside_a_nested_function_marks_both() -> None:
+    names = [f.name for f in analyse(AFTER_DELETION, frozenset(), {4}).functions]
+    assert names == ["outer", "outer.inner"]
+
+
+def test_deletion_after_the_last_line_of_a_function_marks_it() -> None:
+    # Removing a function's final lines leaves the gap right after its new last line.
+    names = [f.name for f in analyse(AFTER_DELETION, frozenset(), {6}).functions]
+    assert names == ["outer"]
+
+
+@pytest.mark.parametrize("deleted_after", [0, 7, 9])
+def test_deletion_outside_functions_marks_nothing(deleted_after: int) -> None:
+    assert analyse(AFTER_DELETION, frozenset(), {deleted_after}).functions == ()
+
+
+def test_deletion_reports_no_imports_or_calls() -> None:
+    result = analyse(AFTER_DELETION, frozenset(), {8, 9})
+    assert (result.imports, result.calls) == ((), ())
 
 
 def test_nothing_changed_gives_empty_lists() -> None:
