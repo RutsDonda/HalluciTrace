@@ -8,10 +8,17 @@ description = "Checks AI-written Python code and proves each bug it reports."
 readme = "README.md"
 requires-python = ">=3.11"
 dynamic = ["version"]
-dependencies = []
+dependencies = [
+    "tree-sitter==0.27.0",
+    "tree-sitter-python==0.25.0",
+    "jedi==0.20.2",
+    "ruff==0.17.8",
+    "pyright==1.1.414",
+    "semgrep==1.190.0",
+]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest"]
 data = ["datasets"]
 eval = ["lettucedetect==0.2.3", "datasets", "tqdm"]
 
