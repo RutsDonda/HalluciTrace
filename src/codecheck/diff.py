@@ -71,12 +71,32 @@ def _wanted(path: str) -> bool:
     return path.endswith(".py") or is_dependency_file(path)
 
 
+SAFE = ("-c", "core.fsmonitor=false", "-c", "core.quotepath=off")
+FILTERS = r"^filter\..+\.(clean|process)$"
+
+
 def _run(repo: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
     # A repository's own settings can name programs for Git to start. core.fsmonitor=false
-    # turns one of them off here; the diff flags below turn off the others.
-    settings = ["-c", "core.fsmonitor=false", "-c", "core.quotepath=off"]
-    command = ["git", "-C", str(repo), *settings, *args]
+    # and the filter settings turn them off here; the diff flags below turn off the others.
+    command = ["git", "-C", str(repo), *SAFE, *_no_filters(repo), *args]
     return subprocess.run(command, input=b"", capture_output=True, check=False)
+
+
+def _no_filters(repo: Path) -> list[str]:
+    """Settings that empty every filter driver, which `git diff` runs on working-tree files.
+
+    A driver's command can only come from Git's settings, so reading their names (which starts
+    nothing) finds them all. Drivers from the user's own settings, like Git LFS, are emptied too.
+    """
+    command = ["git", "-C", str(repo), *SAFE, "config", "--name-only", "--get-regexp", FILTERS]
+    found = subprocess.run(command, input=b"", capture_output=True, check=False)
+    keys = found.stdout.decode("utf-8", "surrogateescape").split()
+    drivers = sorted({key.removeprefix("filter.").rpartition(".")[0] for key in keys})
+    settings: list[str] = []
+    for driver in drivers:
+        for key, value in (("clean", ""), ("process", ""), ("required", "false")):
+            settings += ["-c", f"filter.{driver}.{key}={value}"]
+    return settings
 
 
 def _git(repo: Path, *args: str) -> str:
