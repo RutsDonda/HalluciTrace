@@ -754,7 +754,7 @@
       "expected": "unknown-function",
       "status": "caught",
       "findings": [
-        "cases/fake_fn_20.py:3 error unknown-function: pathlib._local.Path instance has no attribute 'read'."
+        "cases/fake_fn_20.py:3 error unknown-function: pathlib.Path instance has no attribute 'read'."
       ],
       "unknowns": []
     },
@@ -1599,7 +1599,7 @@
       "status": "clean",
       "findings": [],
       "unknowns": [
-        "functions: cases/real_fn_16.py:3: pathlib._local.PurePath instance has no attribute 'write_text'. Not reported: Pyright does not report 'write_text' on this line."
+        "functions: cases/real_fn_16.py:3: pathlib.PurePath instance has no attribute 'write_text'. Not reported: Pyright does not report 'write_text' on this line."
       ]
     },
     {
@@ -1609,7 +1609,7 @@
       "status": "clean",
       "findings": [],
       "unknowns": [
-        "functions: cases/real_fn_17.py:3: pathlib._local.PurePath instance has no attribute 'mkdir'. Not reported: Pyright does not report 'mkdir' on this line."
+        "functions: cases/real_fn_17.py:3: pathlib.PurePath instance has no attribute 'mkdir'. Not reported: Pyright does not report 'mkdir' on this line."
       ]
     },
     {
@@ -1619,7 +1619,7 @@
       "status": "clean",
       "findings": [],
       "unknowns": [
-        "functions: cases/real_fn_18.py:3: pathlib._local.PurePath instance has no attribute 'exists'. Not reported: Pyright does not report 'exists' on this line."
+        "functions: cases/real_fn_18.py:3: pathlib.PurePath instance has no attribute 'exists'. Not reported: Pyright does not report 'exists' on this line."
       ]
     },
     {
@@ -1889,7 +1889,7 @@
   ],
   "cases_file": "benchmarks\\planted.jsonl",
   "versions": {
-    "python": "3.13.5",
+    "python": "3.12.10",
     "codecheck": "0.1.0",
     "jedi": "0.20.2",
     "ruff": "0.17.8",
@@ -1900,8 +1900,8 @@
     "requests": "2.34.2",
     "PyYAML": "6.0.5"
   },
-  "date": "2026-12-31T14:53:44+00:00",
-  "git_commit": "f06a79f76c325e218a912f726148a6a619ddb25f",
+  "date": "2026-12-31T15:31:38+00:00",
+  "git_commit": "49d8c748d5e2a0488aa6d667827ecbe1faa3274b",
   "codecheck_source": "E:\\project\\HalluciTrace\\.claude\\worktrees\\cli-diff\\src\\codecheck",
   "offline": false
 }
