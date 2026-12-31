@@ -26,26 +26,41 @@ class GitError(RuntimeError):
 
 @dataclass(frozen=True)
 class ChangedFile:
-    """A Python file and the lines (from 1) that were added or edited in its new version."""
+    """A Python file and what changed in its new version. Line numbers start at 1.
+
+    `lines` holds added or edited lines. `deleted_after` holds the new line number after
+    which lines were removed with nothing added in their place; 0 means the top of the file.
+    """
 
     path: str
     lines: frozenset[int]
+    deleted_after: frozenset[int] = frozenset()
+
+
+Changes = dict[str, tuple[set[int], set[int]]]  # path -> (lines, deleted_after)
 
 
 def changed_files(repo: Path, base: str = "HEAD") -> list[ChangedFile]:
-    """Compare the working tree with `base`. Deleted files and pure deletions are left out."""
+    """Compare the working tree with `base`. Deleted files and pure renames are left out."""
     if not base or base.startswith("-"):
         raise ValueError(f"base must be a Git revision, not an option: {base!r}")
-    root = Path(_git(repo, "rev-parse", "--show-toplevel").strip())
+    root = Path(_git(repo, "rev-parse", "--show-toplevel").strip()).resolve()
     if base == "HEAD" and not _has_commits(root):
         base = _git(root, "hash-object", "-t", "tree", "--stdin").strip()  # the empty tree
     found = _tracked_changes(root, base) | _untracked_files(root)
-    files = [ChangedFile(path, frozenset(lines)) for path, lines in found.items() if lines]
+    files = [
+        ChangedFile(path, frozenset(lines), frozenset(deleted))
+        for path, (lines, deleted) in found.items()
+        if (lines or deleted) and _inside(root, path)
+    ]
     return sorted(files, key=lambda f: f.path)
 
 
 def _run(repo: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
-    command = ["git", "-C", str(repo), "-c", "core.quotePath=false", *args]
+    # A repository's own settings can name programs for Git to start. core.fsmonitor=false
+    # turns one of them off here; the diff flags below turn off the others.
+    settings = ["-c", "core.fsmonitor=false", "-c", "core.quotepath=off"]
+    command = ["git", "-C", str(repo), *settings, *args]
     return subprocess.run(command, input=b"", capture_output=True, check=False)
 
 
@@ -60,15 +75,16 @@ def _has_commits(root: Path) -> bool:
     return _run(root, "rev-parse", "--verify", "--quiet", "HEAD").returncode == 0
 
 
-def _tracked_changes(root: Path, base: str) -> dict[str, set[int]]:
-    # Fixed prefixes and --no-textconv keep the output the same whatever the user's Git config says.
-    flags = ["--unified=0", "--no-ext-diff", "--no-color", "--no-textconv", "-M"]
+def _tracked_changes(root: Path, base: str) -> Changes:
+    # --no-ext-diff and --no-textconv stop Git starting programs; fixed prefixes keep the
+    # format the same whatever the user's settings say.
+    flags = ["--unified=0", "--no-ext-diff", "--no-textconv", "--no-color", "-M"]
     prefixes = ["--src-prefix=a/", "--dst-prefix=b/"]
     return _parse_diff(_git(root, "diff", *flags, *prefixes, base, "--"))
 
 
-def _parse_diff(text: str) -> dict[str, set[int]]:
-    changes: dict[str, set[int]] = {}
+def _parse_diff(text: str) -> Changes:
+    changes: Changes = {}
     path: str | None = None
     in_header = False
     # Lines inside a hunk start with "+", "-", " " or "\", so they never look like
@@ -81,7 +97,12 @@ def _parse_diff(text: str) -> dict[str, set[int]]:
         elif line.startswith("@@"):
             in_header = False
             if path is not None and path.endswith(".py"):
-                changes.setdefault(path, set()).update(_hunk_lines(line))
+                lines, deleted = changes.setdefault(path, (set(), set()))
+                start, count = _hunk(line)
+                if count:
+                    lines.update(range(start, start + count))
+                else:
+                    deleted.add(start)
     return changes
 
 
@@ -92,13 +113,12 @@ def _new_path(name: str) -> str | None:
     return _unquote(name).removeprefix("b/")
 
 
-def _hunk_lines(header: str) -> range:
+def _hunk(header: str) -> tuple[int, int]:
+    """Read "@@ -3,2 +5,4 @@" as (5, 4). A count of 0 means lines were only removed after 5."""
     match = HUNK.match(header)
     if match is None:
         raise GitError(f"cannot read hunk header {header!r}")
-    start = int(match[1])
-    count = 1 if match[2] is None else int(match[2])
-    return range(start, start + count)
+    return int(match[1]), 1 if match[2] is None else int(match[2])
 
 
 def _unquote(name: str) -> str:
@@ -114,10 +134,16 @@ def _unescape(match: re.Match[bytes]) -> bytes:
     return bytes([int(code, 8)]) if len(code) == 3 else ESCAPES.get(code, code)
 
 
-def _untracked_files(root: Path) -> dict[str, set[int]]:
-    # -z gives raw names separated by NUL, so spaces and quotes need no unquoting.
+def _untracked_files(root: Path) -> Changes:
+    # -z gives raw names separated by NUL, so spaces, quotes and Gujarati need no unquoting.
     names = _git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
-    return {name: _all_lines(root / name) for name in names if name.endswith(".py")}
+    python = [name for name in names if name.endswith(".py") and _inside(root, name)]
+    return {name: (_all_lines(root / name), set()) for name in python}
+
+
+def _inside(root: Path, name: str) -> bool:
+    """False when `name` is a symbolic link that leads outside the repository."""
+    return (root / name).resolve().is_relative_to(root)
 
 
 def _all_lines(path: Path) -> set[int]:
