@@ -22,7 +22,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
-from codecheck import __version__
+import codecheck
 from codecheck.cli import main as codecheck_main
 from eval.run import git_commit
 from eval.sample import read_jsonl
@@ -143,8 +143,24 @@ def _count(judged: Sequence[Report], status: str) -> dict[str, int]:
     return {"count": sum(1 for j in judged if j["status"] == status), "of": len(judged)}
 
 
+def codecheck_source(checkout: Path) -> Path:
+    """The folder codecheck was imported from; stop unless it is the checkout's src/codecheck.
+
+    git_commit() records the commit of the current folder, so the code that runs must come from
+    that folder too. An editable install made from another checkout would run its code instead.
+    """
+    source = Path(codecheck.__file__).resolve().parent
+    expected = (checkout / "src" / "codecheck").resolve()
+    if source != expected:
+        raise SystemExit(
+            f"codecheck is imported from {source}, not from {expected}.\n"
+            "Run with PYTHONPATH=src, or run `pip install -e .` in this checkout."
+        )
+    return source
+
+
 def versions() -> dict[str, str]:
-    found = {"python": sys.version.split()[0], "codecheck": __version__}
+    found = {"python": sys.version.split()[0], "codecheck": codecheck.__version__}
     for name in VERSIONED:
         try:
             found[name] = version(name)
@@ -189,6 +205,7 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> None:
     args = parse_args(argv)
+    source = codecheck_source(Path.cwd())
     cases = read_jsonl(args.cases)
     started = datetime.now(UTC)
     reports = run_cases(cases, args.python, args.batch, args.offline)
@@ -208,6 +225,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         "versions": versions(),
         "date": started.isoformat(timespec="seconds"),
         "git_commit": git_commit(),
+        "codecheck_source": str(source),
         "offline": args.offline,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

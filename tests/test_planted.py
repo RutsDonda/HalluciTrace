@@ -2,7 +2,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from eval.planted import case_path, judge, run_cases, summarise, write_repo
+import pytest
+
+from eval.planted import case_path, codecheck_source, judge, run_cases, summarise, write_repo
 
 FAKE = {
     "id": "fake-fn-01",
@@ -113,3 +115,13 @@ def test_cases_run_through_codecheck_offline() -> None:
     assert report["failures"] == {}
     assert judge(FAKE, report)["status"] == "caught"
     assert judge(REAL, report)["status"] == "clean"
+
+
+def test_codecheck_source_accepts_this_checkout() -> None:
+    checkout = Path(__file__).resolve().parents[1]
+    assert codecheck_source(checkout) == checkout / "src" / "codecheck"
+
+
+def test_codecheck_source_stops_for_another_checkout(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit, match="codecheck is imported from"):
+        codecheck_source(tmp_path)
