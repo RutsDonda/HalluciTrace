@@ -18,7 +18,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+# pandas and requests are libraries that tests/test_functions.py checks calls against.
+dev = ["pytest", "pandas", "requests"]
 data = ["datasets"]
 eval = ["lettucedetect==0.2.3", "datasets", "tqdm"]
 
