@@ -8,7 +8,7 @@ hallucination detector as a baseline). Phase 2, the current phase, builds the fa
 ## Check a change
 
 ```bash
-codecheck diff                      # what changed in . since HEAD
+codecheck diff --python .venv/bin/python     # what changed in . since HEAD
 codecheck diff --base main --repo path/to/project --python path/to/project/.venv/bin/python
 codecheck diff --json               # the same report as JSON
 codecheck diff --offline            # never ask PyPI
@@ -52,10 +52,12 @@ not mean the code is correct.
 Exit codes: `0` no errors, `1` at least one error, `2` a check failed or the input was bad (an
 error finding still gives `1`).
 
-The project's Python is found at `.venv` or `venv` in the repository, or given with `--python`.
-Without it, function checks are limited to the standard library and the packages installed with
-codecheck, and the report says so. codecheck never imports or installs the code it checks. Jedi
-and Pyright do start the project's Python to learn its installed packages.
+Name the project's Python with `--python`, for example `--python .venv/bin/python`
+(`.venv\Scripts\python.exe` on Windows). codecheck never looks for one by itself: a repository
+could ship a fake `.venv` that runs anything, and codecheck never runs the code it checks.
+Without `--python`, function checks are limited to the standard library and the packages
+installed with codecheck, and the report says so. Jedi and Pyright start only the Python you
+name, to learn which packages the project has installed.
 
 ## Install
 
