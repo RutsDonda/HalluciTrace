@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "codecheck"
 description = "Checks AI-written Python code and proves each bug it reports."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dynamic = ["version"]
 dependencies = [
     "tree-sitter==0.27.0",
@@ -42,6 +42,6 @@ pythonpath = ["src", "."]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 # Code the tools are run on in tests/test_tools.py; it is broken on purpose.
 extend-exclude = ["tests/fixtures/tools"]

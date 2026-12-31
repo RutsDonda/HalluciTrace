@@ -54,7 +54,7 @@
       "status": "clean",
       "findings": [],
       "unknowns": [
-        "functions: cases/practice_01.py:3: pathlib._local.PurePath instance has no attribute 'exists'. Not reported: Pyright does not report 'exists' on this line."
+        "functions: cases/practice_01.py:3: pathlib.PurePath instance has no attribute 'exists'. Not reported: Pyright does not report 'exists' on this line."
       ]
     },
     {
@@ -64,7 +64,7 @@
       "status": "clean",
       "findings": [],
       "unknowns": [
-        "functions: cases/practice_02.py:3: pathlib._local.PurePath instance has no attribute 'read_text'. Not reported: Pyright does not report 'read_text' on this line."
+        "functions: cases/practice_02.py:3: pathlib.PurePath instance has no attribute 'read_text'. Not reported: Pyright does not report 'read_text' on this line."
       ]
     },
     {
@@ -74,7 +74,7 @@
       "status": "clean",
       "findings": [],
       "unknowns": [
-        "functions: cases/practice_03.py:3: pathlib._local.PurePath instance has no attribute 'is_dir'. Not reported: Pyright does not report 'is_dir' on this line."
+        "functions: cases/practice_03.py:3: pathlib.PurePath instance has no attribute 'is_dir'. Not reported: Pyright does not report 'is_dir' on this line."
       ]
     },
     {
@@ -237,7 +237,7 @@
   ],
   "cases_file": "benchmarks\\practice.jsonl",
   "versions": {
-    "python": "3.13.5",
+    "python": "3.12.10",
     "codecheck": "0.1.0",
     "jedi": "0.20.2",
     "ruff": "0.17.8",
@@ -248,8 +248,8 @@
     "requests": "2.34.2",
     "PyYAML": "6.0.5"
   },
-  "date": "2026-12-31T14:57:27+00:00",
-  "git_commit": "f06a79f76c325e218a912f726148a6a619ddb25f",
+  "date": "2026-12-31T15:34:06+00:00",
+  "git_commit": "49d8c748d5e2a0488aa6d667827ecbe1faa3274b",
   "codecheck_source": "E:\\project\\HalluciTrace\\.claude\\worktrees\\cli-diff\\src\\codecheck",
   "offline": false
 }

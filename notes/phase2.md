@@ -18,13 +18,14 @@ One run of the 200 cases, saved in `results/planted.json`.
 | Cases marked unknown | 8 (`fake-arg-19`, `real-fn-16`, `real-fn-17`, `real-fn-18`, `real-fn-24`, `real-fn-26`, `real-fn-29`, `real-arg-20`) |
 | Checks that failed | 0 |
 
-Run on 2026-12-31T14:53:44Z from a clean checkout at commit `f06a79f`, with `codecheck` imported
-from that checkout's `src/` (both recorded in the results). Every case's result is the same as in
-the first run (commit `5c10129`, recorded as `-dirty` because `results/planted-practice.json` had
-just been written). Python 3.13.5 was used, but AGENTS.md asks for 3.12, which is not installed
-on this machine, so these numbers are not yet confirmed on 3.12.
-Python 3.13.5, codecheck 0.1.0, jedi 0.20.2, ruff 0.17.8, pyright 1.1.414, semgrep 1.190.0,
-pandas 3.1.2, numpy 2.5.5, requests 2.34.2, PyYAML 6.0.5. PyPI was asked live.
+Run on 2026-12-31T15:31:38Z from a clean checkout at commit `49d8c74`, with `codecheck` imported
+from that checkout's `src/` (both recorded in the results). Python 3.12.10 (as AGENTS.md asks),
+codecheck 0.1.0, jedi 0.20.2, ruff 0.17.8, pyright 1.1.414, semgrep 1.190.0, pandas 3.1.2,
+numpy 2.5.5, requests 2.34.2, PyYAML 6.0.5. PyPI was asked live.
+
+Earlier runs used Python 3.13.5 with the same 96 package versions (commits `5c10129` and
+`f06a79f`). Every case got the same result on both. The only change in any message is that 3.13
+names the class `pathlib._local.Path` and 3.12 names it `pathlib.Path` (`fake-fn-20`).
 
 These numbers come from cases we wrote ourselves, so they show which mistakes codecheck can and
 cannot catch. They are not a measure of how often it catches mistakes in real AI-written code.
@@ -39,7 +40,10 @@ cannot catch. They are not a measure of how often it catches mistakes in real AI
 - **Written first.** All 200 cases, and 20 separate practice cases (`benchmarks/practice.jsonl`),
   were written before codecheck ran on any of them.
 - **Confirmed without codecheck** by `benchmarks/confirm.py`, saved with the date and library
-  versions in `benchmarks/*.confirmed.json` (2026-12-31T13:38:28Z):
+  versions in `benchmarks/*.confirmed.json` (2026-12-31T15:26:08Z, Python 3.12.10; first done
+  on 3.13.5 at 13:38:28Z with the same outcome for every case). On 3.12, `inspect.signature`
+  cannot read `str.format` or `functools.partial`, so for those the signature is read from the
+  first line of the documentation, where 3.12 writes it (`real-arg-18`, `real-arg-19`):
   - Every invented package: `GET https://pypi.org/pypi/NAME/json` returned 404. None was installed.
   - Every real package: its PyPI project returned 200, or the module is in the standard library or
     in the case's own files. For renamed imports (cv2 → opencv-python and others), the link

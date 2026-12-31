@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-31T13:39:57+00:00",
+  "date": "2026-12-31T15:26:08+00:00",
   "versions": {
-    "python": "3.13.5",
+    "python": "3.12.10",
     "PyYAML": "6.0.5",
     "click": "8.4.2",
     "jedi": "0.20.2",
@@ -15,17 +15,17 @@
     {
       "id": "practice-01",
       "confirmed": true,
-      "evidence": "hasattr(Path('a') / 'b', 'exists') is True; defined by class pathlib._abc.PathBase"
+      "evidence": "hasattr(Path('a') / 'b', 'exists') is True; defined by class pathlib.Path"
     },
     {
       "id": "practice-02",
       "confirmed": true,
-      "evidence": "hasattr(Path('x').with_suffix('.txt'), 'read_text') is True; defined by class pathlib._local.Path"
+      "evidence": "hasattr(Path('x').with_suffix('.txt'), 'read_text') is True; defined by class pathlib.Path"
     },
     {
       "id": "practice-03",
       "confirmed": true,
-      "evidence": "hasattr(Path('a/b/c').parent.parent, 'is_dir') is True; defined by class pathlib._abc.PathBase"
+      "evidence": "hasattr(Path('a/b/c').parent.parent, 'is_dir') is True; defined by class pathlib.Path"
     },
     {
       "id": "practice-04",
