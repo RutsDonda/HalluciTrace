@@ -24,6 +24,8 @@ class Finding:
     suggestion: str | None = None
 
     def __post_init__(self) -> None:
+        # The class is frozen, so the normal `self.file = ...` is blocked here.
+        object.__setattr__(self, "file", self.file.replace("\\", "/"))
         _check_file(self.file)
         _check_lines(self.line, self.end_line)
         if self.severity not in SEVERITIES:
@@ -60,8 +62,8 @@ class CheckResult:
 
 
 def _check_file(file: str) -> None:
-    if not file or "\\" in file:
-        raise ValueError(f"file must be a non-empty path with forward slashes, got {file!r}")
+    if not file:
+        raise ValueError("file must not be empty")
     path = PurePosixPath(file)
     if path.is_absolute() or PureWindowsPath(file).drive or ".." in path.parts:
         raise ValueError(f"file must be relative to the repository root, got {file!r}")
