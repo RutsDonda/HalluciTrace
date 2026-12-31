@@ -104,7 +104,13 @@ def test_to_dict_has_every_field() -> None:
         "message": "DataFrame has no method 'sort'",
         "proof": "pandas 3.1.2: no 'sort' on pandas.core.frame.DataFrame",
         "suggestion": "sort_values",
+        "subject": None,
     }
+
+
+def test_subject_names_what_the_finding_is_about() -> None:
+    assert make().subject is None
+    assert make(subject="sort").subject == "sort"
 
 
 @pytest.mark.parametrize("suggestion", ["sort_values", None])
@@ -122,6 +128,12 @@ def test_from_dict_without_suggestion() -> None:
     data = make().to_dict()
     del data["suggestion"]
     assert Finding.from_dict(data).suggestion is None
+
+
+def test_from_dict_without_subject() -> None:
+    data = make(subject="sort").to_dict()
+    del data["subject"]
+    assert Finding.from_dict(data).subject is None
 
 
 def test_from_dict_reports_missing_fields() -> None:

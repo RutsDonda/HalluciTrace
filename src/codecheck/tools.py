@@ -2,13 +2,15 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sysconfig
+import tempfile
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import IO, Any
 
 from codecheck.finding import CheckResult, Finding, Severity
 
@@ -17,6 +19,8 @@ RULES = Path(__file__).parent / "rules" / "python.yml"
 RUFF_FLAGS = ("--isolated", "--no-cache", "--select", "F", "--output-format", "json")
 RUFF_ERRORS = frozenset({"F821"})  # undefined name; other pyflakes codes, like unused names, warn
 PYRIGHT_SKIPPED = frozenset({"reportMissingImports", "reportMissingModuleSource"})  # packages.py
+RUFF_NAME = re.compile(r"`([^`]+)`")  # Ruff quotes names like `os`
+PYRIGHT_NAME = re.compile(r'"([^"]+)"')  # Pyright quotes names like "os"
 # Exit codes that still come with a full JSON report, as each tool's documentation lists them.
 RUFF_OK = (0, 1)  # 2: invalid configuration, invalid options or an internal error
 PYRIGHT_OK = (0, 1)  # 2: fatal error, 3: unreadable config file, 4: illegal parameters
@@ -63,24 +67,25 @@ def run_command(command: Sequence[str], cwd: Path) -> Ran:
     found = shutil.which(command[0], path=search)
     if found is None:
         raise FileNotFoundError(command[0])
-    done = subprocess.run(
-        [found, *command[1:]],
-        cwd=cwd,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=TIMEOUT,
-        check=False,
-    )
-    return Ran(done.returncode, done.stdout, done.stderr)
+    # Output goes to files, not pipes. A process the tool leaves behind, or one that another
+    # thread starts at the same moment (Jedi's helper does on Windows), can keep a pipe open,
+    # and waiting for the end of the output would then wait forever, past the time limit.
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+        process = subprocess.Popen(
+            [found, *command[1:]], cwd=cwd, stdin=subprocess.DEVNULL, stdout=out, stderr=err
+        )
+        try:
+            code = process.wait(timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+            raise
+        return Ran(code, _text(out), _text(err))
 
 
-def check_all(
-    repo: Path, files: Sequence[str], python: Path, run: Run = run_command
-) -> tuple[CheckResult, ...]:
-    """Run every tool. One that fails sets its own failure; the others still run."""
-    return ruff(repo, files, run), pyright(repo, files, python, run), semgrep(repo, files, run)
+def _text(file: IO[bytes]) -> str:
+    file.seek(0)
+    return file.read().decode("utf-8", errors="replace").replace("\r\n", "\n")
 
 
 def ruff(repo: Path, files: Sequence[str], run: Run = run_command) -> CheckResult:
@@ -174,7 +179,8 @@ def _ruff_finding(name: str, code: str, item: Any) -> Finding:
     severity: Severity = "error" if code in RUFF_ERRORS else "warning"
     command = "ruff check --isolated --select F"
     proof = f"`{command}` reported {code} at {name}:{line}:{column}: {item['message']}"
-    return Finding(name, line, end, "ruff", code, severity, item["message"], proof)
+    subject = _quoted(RUFF_NAME, item["message"])
+    return Finding(name, line, end, "ruff", code, severity, item["message"], proof, None, subject)
 
 
 def _read_pyright(data: Any, stderr: str, targets: Targets) -> CheckResult:
@@ -205,7 +211,15 @@ def _pyright_finding(name: str, rule: str, item: Any, version: str) -> Finding:
     where = f"{name}:{line}:{start['character'] + 1}"
     proof = f"pyright {version} reported {rule} at {where}: {item['message']}"
     end_line = max(line, end["line"] + 1)
-    return Finding(name, line, end_line, "pyright", rule, severity, item["message"], proof)
+    subject = _quoted(PYRIGHT_NAME, item["message"])
+    message = item["message"]
+    return Finding(name, line, end_line, "pyright", rule, severity, message, proof, None, subject)
+
+
+def _quoted(pattern: re.Pattern[str], message: str) -> str | None:
+    """The first quoted name in a message, which is the name the problem is about."""
+    match = pattern.search(message)
+    return match[1] if match else None
 
 
 def _read_semgrep(data: Any, stderr: str, targets: Targets) -> CheckResult:

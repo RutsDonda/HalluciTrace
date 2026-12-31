@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from codecheck.diff import ChangedFile, GitError, _unquote, changed_files
+from codecheck.diff import ChangedFile, GitError, _unquote, changed_files, repository_root
 
 
 def git(repo: Path, *args: str) -> None:
@@ -162,6 +162,25 @@ def test_non_python_files_are_skipped(repo: Path) -> None:
     write(repo, "README.md", "b\n")
     write(repo, "notes.txt", "c\n")
     assert changed_files(repo) == []
+
+
+def test_dependency_files_are_included(repo: Path) -> None:
+    (repo / "sub").mkdir()
+    write(repo, "requirements.txt", "requests\n")
+    commit(repo)
+    write(repo, "requirements.txt", "requests\nnumpy\n")
+    write(repo, "requirements-dev.txt", "pytest\n")
+    write(repo, "sub/pyproject.toml", "[project]\n")
+    assert changed_files(repo) == [
+        ChangedFile("requirements-dev.txt", frozenset({1})),
+        ChangedFile("requirements.txt", frozenset({2})),
+        ChangedFile("sub/pyproject.toml", frozenset({1})),
+    ]
+
+
+def test_repository_root_from_a_subdirectory(repo: Path) -> None:
+    (repo / "pkg").mkdir()
+    assert repository_root(repo / "pkg") == repo.resolve()
 
 
 def test_repository_with_no_commits(repo: Path) -> None:

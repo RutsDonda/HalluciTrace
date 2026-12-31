@@ -7,11 +7,16 @@ from typing import Literal
 
 Severity = Literal["error", "warning"]
 SEVERITIES: tuple[str, ...] = ("error", "warning")
+OPTIONAL = frozenset({"suggestion", "subject"})
 
 
 @dataclass(frozen=True)
 class Finding:
-    """One reported problem. `proof` is required: no proof, no report."""
+    """One reported problem. `proof` is required: no proof, no report.
+
+    `subject` is the function, argument, package or other name the problem is about, when
+    there is one. Findings about the same subject on the same line are the same problem.
+    """
 
     file: str
     line: int
@@ -22,6 +27,7 @@ class Finding:
     message: str
     proof: str
     suggestion: str | None = None
+    subject: str | None = None
 
     def __post_init__(self) -> None:
         # The class is frozen, so the normal `self.file = ...` is blocked here.
@@ -39,7 +45,7 @@ class Finding:
     @classmethod
     def from_dict(cls, data: Mapping[str, object]) -> "Finding":
         names = {f.name for f in fields(cls)}
-        missing = sorted(names - {"suggestion"} - data.keys())
+        missing = sorted(names - OPTIONAL - data.keys())
         unknown = sorted(data.keys() - names)
         if missing:
             raise ValueError(f"finding is missing fields: {missing}")

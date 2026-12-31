@@ -53,9 +53,12 @@ class Context:
         message: str,
         proof: str,
         suggestion: str | None,
+        subject: str,
     ) -> Finding:
+        """`subject` is the function or keyword name the finding is about."""
+        line = call.line
         return Finding(
-            self.file, call.line, call.line, CHECK, rule, severity, message, proof, suggestion
+            self.file, line, line, CHECK, rule, severity, message, proof, suggestion, subject
         )
 
 
@@ -154,11 +157,13 @@ def _check_member(call: Call, name: str, dot: int, context: Context) -> list[Fin
     hook = next((member for member in members if member.name == "__getattr__"), None)
     if hook is None:
         message = f"{owner} has no attribute {name!r}."
-        return [context.finding(call, "unknown-function", "error", message, proof, suggestion)]
-    # __getattr__ may answer any name, so a missing member is only a warning.
-    message = f"{name!r} is not a member of {owner}, but its __getattr__ may accept any name."
-    proof += f"; {hook.full_name} exists, so the name may still work when the code runs"
-    return [context.finding(call, "unknown-function", "warning", message, proof, suggestion)]
+        severity: Severity = "error"
+    else:
+        # __getattr__ may answer any name, so a missing member is only a warning.
+        message = f"{name!r} is not a member of {owner}, but its __getattr__ may accept any name."
+        proof += f"; {hook.full_name} exists, so the name may still work when the code runs"
+        severity = "warning"
+    return [context.finding(call, "unknown-function", severity, message, proof, suggestion, name)]
 
 
 def _describe(name: BaseName) -> str:
@@ -198,7 +203,7 @@ def _check_keywords(
         )
         suggestion = _closest(keyword, accepted)
         findings.append(
-            context.finding(call, "unknown-argument", "error", message, proof, suggestion)
+            context.finding(call, "unknown-argument", "error", message, proof, suggestion, keyword)
         )
     return findings
 

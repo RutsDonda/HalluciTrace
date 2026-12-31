@@ -210,6 +210,8 @@ def test_unknown_package_is_an_error_with_address_and_status_as_proof(
     assert (finding.rule, finding.severity) == ("unknown-package", "error")
     assert url("fakelib") in finding.proof and "404" in finding.proof
     assert "'fakelib'" in finding.message and CAVEAT in finding.message
+    # The subject is the module as written, the name Ruff and Pyright also quote.
+    assert [f.subject for f in result.findings] == ["fakelib.core", "fakelib"]
     assert result.unknowns == ()
     assert fetch.calls == [url("fakelib")]  # asked once for both imports
 
@@ -348,6 +350,7 @@ def test_requirements_check_only_added_lines_even_if_installed(tmp_path: Path) -
     result = check_requirements("requirements.txt", REQUIREMENTS, set(range(1, 10)), pypi)
     (finding,) = result.findings
     assert (finding.rule, finding.line, finding.file) == ("unknown-package", 2, "requirements.txt")
+    assert finding.subject == "fakelib"
     assert CAVEAT not in finding.message
     assert fetch.calls == [url("requests"), url("fakelib")]  # line 10 did not change
 

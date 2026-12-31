@@ -114,6 +114,11 @@ def test_unknown_object_is_recorded_as_unknown(tmp_path: Path) -> None:
     assert "'sort_by'" in result.unknowns[0]
 
 
+def test_findings_name_the_function_or_argument(tmp_path: Path) -> None:
+    assert only(check(tmp_path, 'os.makedir("a")')).subject == "makedir"
+    assert only(check(tmp_path, 'requests.get("u", retries=3)')).subject == "retries"
+
+
 def test_unknown_argument_names_the_closest_parameter(tmp_path: Path) -> None:
     finding = only(check(tmp_path, 'requests.get("u", timout=3)'))
     assert (finding.rule, finding.suggestion) == ("unknown-argument", "timeout")

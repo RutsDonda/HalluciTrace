@@ -23,6 +23,9 @@ dev = ["pytest", "pandas", "requests"]
 data = ["datasets"]
 eval = ["lettucedetect==0.2.3", "datasets", "tqdm"]
 
+[project.scripts]
+codecheck = "codecheck.cli:main"
+
 [tool.setuptools.dynamic]
 version = { attr = "codecheck.__version__" }
 

@@ -1,8 +1,63 @@
 # codecheck
 
 codecheck is a tool that checks AI-written Python code and proves each bug it reports. It is being
-built in phases; the current phase (Phase 1) builds the evaluation tools: downloading the
-benchmark data, computing metrics, running one released hallucination detector and scoring it.
+built in phases. Phase 1 built the evaluation tools (benchmark data, metrics, and one released
+hallucination detector as a baseline). Phase 2, the current phase, builds the fast checks and the
+`codecheck diff` command.
+
+## Check a change
+
+```bash
+codecheck diff --python .venv/bin/python     # what changed in . since HEAD
+codecheck diff --base main --repo path/to/project --python path/to/project/.venv/bin/python
+codecheck diff --json               # the same report as JSON
+codecheck diff --offline            # never ask PyPI
+```
+
+It looks only at lines the change adds or edits, including untracked files, and runs these
+checks in parallel:
+
+| Check | Finds | Proof it gives |
+|---|---|---|
+| packages | imported or required packages that do not exist on PyPI, or have no files; very new, little-used packages (warning) | the PyPI address and its status |
+| functions | called functions and keyword arguments that do not exist (Jedi) | library and version, the object's full name, the real signature |
+| ruff | undefined names (error), unused names (warning) | Ruff's code and position |
+| pyright | type errors, apart from missing imports | Pyright's version, rule and position |
+| semgrep | SQL built from strings, `shell=True` with a built command, `eval`/`exec` on input, `yaml.load` without a safe loader (`src/codecheck/rules/python.yml`) | the rule and the matched line |
+
+When two checks report the same problem (same file, line and name), they are shown once with
+every proof. Example output, from a real run on a three-line change:
+
+```text
+app.py:4: error: unknown-package (packages)
+    Package 'fastjsonparse_codecheck_demo' (needed by module 'fastjsonparse_codecheck_demo', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know.
+    proof: GET https://pypi.org/pypi/fastjsonparse-codecheck-demo/json returned 404
+
+app.py:8: error: unknown-function (functions)
+    module json has no attribute 'parse'.
+    proof: functions/unknown-function: Python 3.13.5 standard library; Jedi lists 22 members of module json, and 'parse' is not one of them
+           pyright/reportAttributeAccessIssue: pyright 1.1.414 reported reportAttributeAccessIssue at app.py:8:10: "parse" is not a known attribute of module "json"
+
+app.py:9: error: sql-built-from-strings (semgrep)
+    The SQL passed to execute() is built from strings, so values can change the query (SQL injection). Pass the values as parameters instead.
+    proof: semgrep 1.190.0 rule sql-built-from-strings (python.yml) matched app.py:9:5: conn.execute("SELECT * FROM users WHERE name = '" + name + "'")
+
+Findings: 3 (3 errors, 0 warnings). Could not be checked: 1. Checks failed: 0. Time: 7.2 s.
+```
+
+"Could not be checked" counts calls and names a check could not decide. They are never reported
+as bugs. When nothing is found, codecheck prints "No problems found by these checks": that does
+not mean the code is correct.
+
+Exit codes: `0` no errors, `1` at least one error, `2` a check failed or the input was bad (an
+error finding still gives `1`).
+
+Name the project's Python with `--python`, for example `--python .venv/bin/python`
+(`.venv\Scripts\python.exe` on Windows). codecheck never looks for one by itself: a repository
+could ship a fake `.venv` that runs anything, and codecheck never runs the code it checks.
+Without `--python`, function checks are limited to the standard library and the packages
+installed with codecheck, and the report says so. Jedi and Pyright start only the Python you
+name, to learn which packages the project has installed.
 
 ## Install
 
