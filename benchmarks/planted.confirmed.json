@@ -1,0 +1,1016 @@
+{
+  "date": "2026-12-31T13:39:57+00:00",
+  "versions": {
+    "python": "3.13.5",
+    "PyYAML": "6.0.5",
+    "click": "8.4.2",
+    "jedi": "0.20.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pydantic": "2.14.4",
+    "requests": "2.34.2",
+    "rich": "15.0.0"
+  },
+  "cases": [
+    {
+      "id": "fake-pkg-01",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/fastjsonparse/json returned 404"
+    },
+    {
+      "id": "fake-pkg-02",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pandas-profiler-lite/json returned 404"
+    },
+    {
+      "id": "fake-pkg-03",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/numpyx-fast/json returned 404"
+    },
+    {
+      "id": "fake-pkg-04",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/torchvision-utils-plus/json returned 404"
+    },
+    {
+      "id": "fake-pkg-05",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/django-rest-helpers/json returned 404"
+    },
+    {
+      "id": "fake-pkg-06",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/yamlconfigloader/json returned 404"
+    },
+    {
+      "id": "fake-pkg-07",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/csvkit-fast/json returned 404"
+    },
+    {
+      "id": "fake-pkg-08",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/sqlalchemy-autodoc/json returned 404"
+    },
+    {
+      "id": "fake-pkg-09",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/aiohttp-retry-client/json returned 404"
+    },
+    {
+      "id": "fake-pkg-10",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pydantic-forms-lite/json returned 404"
+    },
+    {
+      "id": "fake-pkg-11",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/langchain-utils-extra/json returned 404"
+    },
+    {
+      "id": "fake-pkg-12",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/matplotlib-themes-pro/json returned 404"
+    },
+    {
+      "id": "fake-pkg-13",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/seaborn-styles-plus/json returned 404"
+    },
+    {
+      "id": "fake-pkg-14",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pytest-fixture-factory/json returned 404"
+    },
+    {
+      "id": "fake-pkg-15",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/async-redis-cache/json returned 404"
+    },
+    {
+      "id": "fake-pkg-16",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/mongo-easy-orm/json returned 404"
+    },
+    {
+      "id": "fake-pkg-17",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/boto3-s3-helpers/json returned 404"
+    },
+    {
+      "id": "fake-pkg-18",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/gcp-storage-client-lite/json returned 404"
+    },
+    {
+      "id": "fake-pkg-19",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/azure-blob-simple/json returned 404"
+    },
+    {
+      "id": "fake-pkg-20",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/dataframe-validator/json returned 404"
+    },
+    {
+      "id": "fake-pkg-21",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/jsonschema-lite/json returned 404"
+    },
+    {
+      "id": "fake-pkg-22",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/xml-to-dict-fast/json returned 404"
+    },
+    {
+      "id": "fake-pkg-23",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pdfminer-easy/json returned 404"
+    },
+    {
+      "id": "fake-pkg-24",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/image-resize-tools/json returned 404"
+    },
+    {
+      "id": "fake-pkg-25",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/text-cleaner-nlp/json returned 404"
+    },
+    {
+      "id": "fake-pkg-26",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/tokenize-utils-pro/json returned 404"
+    },
+    {
+      "id": "fake-pkg-27",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/fuzzy-string-match-fast/json returned 404"
+    },
+    {
+      "id": "fake-pkg-28",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/geo-distance-calc/json returned 404"
+    },
+    {
+      "id": "fake-pkg-29",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/timezone-converter-utils/json returned 404"
+    },
+    {
+      "id": "fake-pkg-30",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/cron-schedule-parser/json returned 404"
+    },
+    {
+      "id": "fake-pkg-31",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/email-validator-pro/json returned 404"
+    },
+    {
+      "id": "fake-pkg-32",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/phone-number-format-utils/json returned 404"
+    },
+    {
+      "id": "fake-pkg-33",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/currency-convert-api/json returned 404"
+    },
+    {
+      "id": "fake-pkg-34",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/weather-api-client-py/json returned 404"
+    },
+    {
+      "id": "fake-pkg-35",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/stock-price-fetcher/json returned 404"
+    },
+    {
+      "id": "fake-pkg-36",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/crypto-price-tracker-py/json returned 404"
+    },
+    {
+      "id": "fake-pkg-37",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/slack-notify-simple/json returned 404"
+    },
+    {
+      "id": "fake-pkg-38",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/discord-bot-helpers/json returned 404"
+    },
+    {
+      "id": "fake-pkg-39",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/telegram-send-utils/json returned 404"
+    },
+    {
+      "id": "fake-pkg-40",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/twilio-sms-helper/json returned 404"
+    },
+    {
+      "id": "fake-pkg-41",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/stripe-payment-utils/json returned 404"
+    },
+    {
+      "id": "fake-pkg-42",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/jwt-token-utils/json returned 404"
+    },
+    {
+      "id": "fake-pkg-43",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/oauth2-client-simple/json returned 404"
+    },
+    {
+      "id": "fake-pkg-44",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/password-strength-meter-py/json returned 404"
+    },
+    {
+      "id": "fake-pkg-45",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/retry-decorator-plus/json returned 404"
+    },
+    {
+      "id": "fake-pkg-46",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/config-env-loader/json returned 404"
+    },
+    {
+      "id": "fake-pkg-47",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/logging-json-formatter/json returned 404"
+    },
+    {
+      "id": "fake-pkg-48",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/excel-report-writer/json returned 404"
+    },
+    {
+      "id": "fake-pkg-49",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/vector-db-lite/json returned 404"
+    },
+    {
+      "id": "fake-pkg-50",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/embeddings-cache-py/json returned 404"
+    },
+    {
+      "id": "fake-fn-01",
+      "confirmed": true,
+      "evidence": "hasattr(json, 'parse') is False; module json does not define 'parse'"
+    },
+    {
+      "id": "fake-fn-02",
+      "confirmed": true,
+      "evidence": "hasattr(json, 'stringify') is False; module json does not define 'stringify'"
+    },
+    {
+      "id": "fake-fn-03",
+      "confirmed": true,
+      "evidence": "hasattr(os, 'makedir') is False; module os does not define 'makedir'"
+    },
+    {
+      "id": "fake-fn-04",
+      "confirmed": true,
+      "evidence": "hasattr(os.path, 'exist') is False; module ntpath does not define 'exist'"
+    },
+    {
+      "id": "fake-fn-05",
+      "confirmed": true,
+      "evidence": "hasattr(os, 'listfiles') is False; module os does not define 'listfiles'"
+    },
+    {
+      "id": "fake-fn-06",
+      "confirmed": true,
+      "evidence": "hasattr(re, 'matches') is False; module re does not define 'matches'"
+    },
+    {
+      "id": "fake-fn-07",
+      "confirmed": true,
+      "evidence": "hasattr(re, 'find') is False; module re does not define 'find'"
+    },
+    {
+      "id": "fake-fn-08",
+      "confirmed": true,
+      "evidence": "hasattr(subprocess, 'execute') is False; module subprocess does not define 'execute'"
+    },
+    {
+      "id": "fake-fn-09",
+      "confirmed": true,
+      "evidence": "hasattr(shutil, 'copy_tree') is False; module shutil does not define 'copy_tree'"
+    },
+    {
+      "id": "fake-fn-10",
+      "confirmed": true,
+      "evidence": "hasattr(shutil, 'remove_tree') is False; module shutil does not define 'remove_tree'"
+    },
+    {
+      "id": "fake-fn-11",
+      "confirmed": true,
+      "evidence": "hasattr(math, 'clamp') is False; module math does not define 'clamp'"
+    },
+    {
+      "id": "fake-fn-12",
+      "confirmed": true,
+      "evidence": "hasattr(random, 'choose') is False; module random does not define 'choose'"
+    },
+    {
+      "id": "fake-fn-13",
+      "confirmed": true,
+      "evidence": "hasattr(time, 'sleep_ms') is False; module time does not define 'sleep_ms'"
+    },
+    {
+      "id": "fake-fn-14",
+      "confirmed": true,
+      "evidence": "hasattr(itertools, 'flatten') is False; module itertools does not define 'flatten'"
+    },
+    {
+      "id": "fake-fn-15",
+      "confirmed": true,
+      "evidence": "hasattr(Counter(), 'top') is False; none of its classes defines 'top' (collections.Counter, builtins.dict, builtins.object)"
+    },
+    {
+      "id": "fake-fn-16",
+      "confirmed": true,
+      "evidence": "hasattr('codecheck', 'contains') is False; none of its classes defines 'contains' (builtins.str, builtins.object)"
+    },
+    {
+      "id": "fake-fn-17",
+      "confirmed": true,
+      "evidence": "hasattr([1, 2], 'push') is False; none of its classes defines 'push' (builtins.list, builtins.object)"
+    },
+    {
+      "id": "fake-fn-18",
+      "confirmed": true,
+      "evidence": "hasattr({'debug': True}, 'has_key') is False; none of its classes defines 'has_key' (builtins.dict, builtins.object)"
+    },
+    {
+      "id": "fake-fn-19",
+      "confirmed": true,
+      "evidence": "hasattr(datetime.now(), 'to_iso') is False; none of its classes defines 'to_iso' (datetime.datetime, datetime.date, builtins.object)"
+    },
+    {
+      "id": "fake-fn-20",
+      "confirmed": true,
+      "evidence": "hasattr(Path('notes.txt'), 'read') is False; none of its classes defines 'read' (pathlib._local.WindowsPath, pathlib._local.Path, pathlib._abc.PathBase, pathlib._local.PureWindowsPath, pathlib._local.PurePath, pathlib._abc.PurePathBase, builtins.object)"
+    },
+    {
+      "id": "fake-fn-21",
+      "confirmed": true,
+      "evidence": "hasattr(requests, 'fetch') is False; module requests does not define 'fetch'"
+    },
+    {
+      "id": "fake-fn-22",
+      "confirmed": true,
+      "evidence": "hasattr(requests.Session(), 'get_json') is False; none of its classes defines 'get_json' (requests.sessions.Session, requests.sessions.SessionRedirectMixin, builtins.object)"
+    },
+    {
+      "id": "fake-fn-23",
+      "confirmed": true,
+      "evidence": "hasattr(requests.Response(), 'json_data') is False; none of its classes defines 'json_data' (requests.models.Response, builtins.object)"
+    },
+    {
+      "id": "fake-fn-24",
+      "confirmed": true,
+      "evidence": "hasattr(pd, 'read_xlsx') is False; module pandas does not define 'read_xlsx'"
+    },
+    {
+      "id": "fake-fn-25",
+      "confirmed": true,
+      "evidence": "hasattr(pd.DataFrame({'age': [30, 40], 'team': ['a', 'b']}), 'sort') is False; none of its classes defines 'sort' (pandas.DataFrame, pandas.core.generic.NDFrame, pandas.core.base.PandasObject, pandas.core.accessor.DirNamesMixin, pandas.core.indexing.IndexingMixin, pandas.core.arraylike.OpsMixin, builtins.object); the object defines __getattr__"
+    },
+    {
+      "id": "fake-fn-26",
+      "confirmed": true,
+      "evidence": "hasattr(pd.DataFrame({'age': [30, 40], 'team': ['a', 'b']}), 'to_list') is False; none of its classes defines 'to_list' (pandas.DataFrame, pandas.core.generic.NDFrame, pandas.core.base.PandasObject, pandas.core.accessor.DirNamesMixin, pandas.core.indexing.IndexingMixin, pandas.core.arraylike.OpsMixin, builtins.object); the object defines __getattr__"
+    },
+    {
+      "id": "fake-fn-27",
+      "confirmed": true,
+      "evidence": "hasattr(np, 'arrange') is False; module numpy does not define 'arrange'; the object defines __getattr__"
+    },
+    {
+      "id": "fake-fn-28",
+      "confirmed": true,
+      "evidence": "hasattr(yaml, 'read') is False; module yaml does not define 'read'"
+    },
+    {
+      "id": "fake-fn-29",
+      "confirmed": true,
+      "evidence": "hasattr(click, 'print') is False; module click does not define 'print'; the object defines __getattr__"
+    },
+    {
+      "id": "fake-fn-30",
+      "confirmed": true,
+      "evidence": "hasattr(jedi.Script('x = 1'), 'autocomplete') is False; none of its classes defines 'autocomplete' (jedi.api.Script, builtins.object)"
+    },
+    {
+      "id": "fake-arg-01",
+      "confirmed": true,
+      "evidence": "inspect.signature(requests.get) has no 'retries'; it passes **kwargs to requests.Session.request, whose signature has no 'retries'"
+    },
+    {
+      "id": "fake-arg-02",
+      "confirmed": true,
+      "evidence": "inspect.signature(requests.post) has no 'body'; it passes **kwargs to requests.Session.request, whose signature has no 'body'"
+    },
+    {
+      "id": "fake-arg-03",
+      "confirmed": true,
+      "evidence": "inspect.signature(open) has no 'encod' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-04",
+      "confirmed": true,
+      "evidence": "inspect.signature(sorted) has no 'reversed' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-05",
+      "confirmed": true,
+      "evidence": "inspect.signature(print) has no 'newline' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-06",
+      "confirmed": true,
+      "evidence": "inspect.signature(os.makedirs) has no 'exists_ok' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-07",
+      "confirmed": true,
+      "evidence": "inspect.signature(json.dumps) has no 'pretty'; it passes **kwargs to json.JSONEncoder, whose signature has no 'pretty'"
+    },
+    {
+      "id": "fake-arg-08",
+      "confirmed": true,
+      "evidence": "inspect.signature(json.loads) has no 'strict_mode'; it passes **kwargs to json.JSONDecoder, whose signature has no 'strict_mode'"
+    },
+    {
+      "id": "fake-arg-09",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.read_csv) has no 'seperator' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-10",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.DataFrame.sort_values) has no 'order' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-11",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.DataFrame.to_csv) has no 'include_index' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-12",
+      "confirmed": true,
+      "evidence": "inspect.signature(round) has no 'digits' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-13",
+      "confirmed": true,
+      "evidence": "no signature; the documentation does not name 'hours'"
+    },
+    {
+      "id": "fake-arg-14",
+      "confirmed": true,
+      "evidence": "inspect.signature(re.compile) has no 'ignore_case' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-15",
+      "confirmed": true,
+      "evidence": "inspect.signature(random.sample) has no 'count' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-16",
+      "confirmed": true,
+      "evidence": "inspect.signature(shutil.copy) has no 'overwrite' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-17",
+      "confirmed": true,
+      "evidence": "inspect.signature(logging.getLogger) has no 'level' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-18",
+      "confirmed": true,
+      "evidence": "inspect.signature(yaml.dump) has no 'indent_size'; it passes **kwargs to yaml.Dumper, whose signature has no 'indent_size'"
+    },
+    {
+      "id": "fake-arg-19",
+      "confirmed": true,
+      "evidence": "inspect.signature(np.zeros) has no 'fill_value' and no **kwargs"
+    },
+    {
+      "id": "fake-arg-20",
+      "confirmed": true,
+      "evidence": "inspect.signature(click.echo) has no 'colour' and no **kwargs"
+    },
+    {
+      "id": "real-pkg-01",
+      "confirmed": true,
+      "evidence": "'json' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-02",
+      "confirmed": true,
+      "evidence": "'collections' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-03",
+      "confirmed": true,
+      "evidence": "'os' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-04",
+      "confirmed": true,
+      "evidence": "'concurrent' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-05",
+      "confirmed": true,
+      "evidence": "'itertools' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-06",
+      "confirmed": true,
+      "evidence": "'pathlib' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-07",
+      "confirmed": true,
+      "evidence": "'sqlite3' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-08",
+      "confirmed": true,
+      "evidence": "'__future__' in sys.stdlib_module_names"
+    },
+    {
+      "id": "real-pkg-09",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pandas/json returned 200"
+    },
+    {
+      "id": "real-pkg-10",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/numpy/json returned 200"
+    },
+    {
+      "id": "real-pkg-11",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/requests/json returned 200"
+    },
+    {
+      "id": "real-pkg-12",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pyyaml/json returned 200"
+    },
+    {
+      "id": "real-pkg-13",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/click/json returned 200"
+    },
+    {
+      "id": "real-pkg-14",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pydantic/json returned 200"
+    },
+    {
+      "id": "real-pkg-15",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/httpx/json returned 200"
+    },
+    {
+      "id": "real-pkg-16",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/rich/json returned 200"
+    },
+    {
+      "id": "real-pkg-17",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/attrs/json returned 200"
+    },
+    {
+      "id": "real-pkg-18",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/tqdm/json returned 200"
+    },
+    {
+      "id": "real-pkg-19",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/python-dateutil/json returned 200"
+    },
+    {
+      "id": "real-pkg-20",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/packaging/json returned 200"
+    },
+    {
+      "id": "real-pkg-21",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/flask/json returned 200"
+    },
+    {
+      "id": "real-pkg-22",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/django/json returned 200"
+    },
+    {
+      "id": "real-pkg-23",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/fastapi/json returned 200"
+    },
+    {
+      "id": "real-pkg-24",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/sqlalchemy/json returned 200"
+    },
+    {
+      "id": "real-pkg-25",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/matplotlib/json returned 200"
+    },
+    {
+      "id": "real-pkg-26",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/scipy/json returned 200"
+    },
+    {
+      "id": "real-pkg-27",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/boto3/json returned 200"
+    },
+    {
+      "id": "real-pkg-28",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/redis/json returned 200"
+    },
+    {
+      "id": "real-pkg-29",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/aiohttp/json returned 200"
+    },
+    {
+      "id": "real-pkg-30",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/celery/json returned 200"
+    },
+    {
+      "id": "real-pkg-31",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/opencv-python/json returned 200"
+    },
+    {
+      "id": "real-pkg-32",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pillow/json returned 200"
+    },
+    {
+      "id": "real-pkg-33",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/scikit-learn/json returned 200"
+    },
+    {
+      "id": "real-pkg-34",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/beautifulsoup4/json returned 200"
+    },
+    {
+      "id": "real-pkg-35",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/scikit-image/json returned 200"
+    },
+    {
+      "id": "real-pkg-36",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/python-docx/json returned 200"
+    },
+    {
+      "id": "real-pkg-37",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/python-dotenv/json returned 200"
+    },
+    {
+      "id": "real-pkg-38",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pyjwt/json returned 200"
+    },
+    {
+      "id": "real-pkg-39",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pyserial/json returned 200"
+    },
+    {
+      "id": "real-pkg-40",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pycryptodome/json returned 200"
+    },
+    {
+      "id": "real-pkg-41",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pymupdf/json returned 200"
+    },
+    {
+      "id": "real-pkg-42",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/protobuf/json returned 200"
+    },
+    {
+      "id": "real-pkg-43",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pyzmq/json returned 200"
+    },
+    {
+      "id": "real-pkg-44",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/psycopg2/json returned 200"
+    },
+    {
+      "id": "real-pkg-45",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/mysqlclient/json returned 200"
+    },
+    {
+      "id": "real-pkg-46",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pyopenssl/json returned 200"
+    },
+    {
+      "id": "real-pkg-47",
+      "confirmed": true,
+      "evidence": "GET https://pypi.org/pypi/pywin32/json returned 200"
+    },
+    {
+      "id": "real-pkg-48",
+      "confirmed": true,
+      "evidence": "defined in the case's files: ['repo_helpers/__init__.py', 'repo_helpers/text.py']"
+    },
+    {
+      "id": "real-pkg-49",
+      "confirmed": true,
+      "evidence": "defined in the case's files: ['shop/__init__.py', 'shop/prices.py']"
+    },
+    {
+      "id": "real-pkg-50",
+      "confirmed": true,
+      "evidence": "defined in the case's files: ['src/inventory_core/__init__.py']"
+    },
+    {
+      "id": "real-fn-01",
+      "confirmed": true,
+      "evidence": "hasattr(json, 'loads') is True; module json defines 'loads'"
+    },
+    {
+      "id": "real-fn-02",
+      "confirmed": true,
+      "evidence": "hasattr(os, 'makedirs') is True; module os defines 'makedirs'"
+    },
+    {
+      "id": "real-fn-03",
+      "confirmed": true,
+      "evidence": "hasattr(os.path, 'exists') is True; module ntpath defines 'exists'"
+    },
+    {
+      "id": "real-fn-04",
+      "confirmed": true,
+      "evidence": "hasattr(re, 'findall') is True; module re defines 'findall'"
+    },
+    {
+      "id": "real-fn-05",
+      "confirmed": true,
+      "evidence": "hasattr(shutil, 'copytree') is True; module shutil defines 'copytree'"
+    },
+    {
+      "id": "real-fn-06",
+      "confirmed": true,
+      "evidence": "hasattr(math, 'isclose') is True; module math defines 'isclose'"
+    },
+    {
+      "id": "real-fn-07",
+      "confirmed": true,
+      "evidence": "hasattr(random, 'choice') is True; module random defines 'choice'"
+    },
+    {
+      "id": "real-fn-08",
+      "confirmed": true,
+      "evidence": "hasattr(time, 'monotonic') is True; module time defines 'monotonic'"
+    },
+    {
+      "id": "real-fn-09",
+      "confirmed": true,
+      "evidence": "hasattr(itertools.chain, 'from_iterable') is True; defined by class itertools.chain"
+    },
+    {
+      "id": "real-fn-10",
+      "confirmed": true,
+      "evidence": "hasattr(Counter(), 'most_common') is True; defined by class collections.Counter"
+    },
+    {
+      "id": "real-fn-11",
+      "confirmed": true,
+      "evidence": "hasattr('codecheck', 'startswith') is True; defined by class builtins.str"
+    },
+    {
+      "id": "real-fn-12",
+      "confirmed": true,
+      "evidence": "hasattr([1, 2], 'append') is True; defined by class builtins.list"
+    },
+    {
+      "id": "real-fn-13",
+      "confirmed": true,
+      "evidence": "hasattr({'debug': True}, 'get') is True; defined by class builtins.dict"
+    },
+    {
+      "id": "real-fn-14",
+      "confirmed": true,
+      "evidence": "hasattr(datetime.now(), 'isoformat') is True; defined by class datetime.datetime"
+    },
+    {
+      "id": "real-fn-15",
+      "confirmed": true,
+      "evidence": "hasattr(Path('notes.txt'), 'read_text') is True; defined by class pathlib._local.Path"
+    },
+    {
+      "id": "real-fn-16",
+      "confirmed": true,
+      "evidence": "hasattr(Path('build') / 'out.txt', 'write_text') is True; defined by class pathlib._local.Path"
+    },
+    {
+      "id": "real-fn-17",
+      "confirmed": true,
+      "evidence": "hasattr(Path('build/out.txt').parent, 'mkdir') is True; defined by class pathlib._local.Path"
+    },
+    {
+      "id": "real-fn-18",
+      "confirmed": true,
+      "evidence": "hasattr(Path.cwd().joinpath('data'), 'exists') is True; defined by class pathlib._abc.PathBase"
+    },
+    {
+      "id": "real-fn-19",
+      "confirmed": true,
+      "evidence": "hasattr(requests, 'get') is True; module requests defines 'get'"
+    },
+    {
+      "id": "real-fn-20",
+      "confirmed": true,
+      "evidence": "hasattr(requests.Session(), 'get') is True; defined by class requests.sessions.Session"
+    },
+    {
+      "id": "real-fn-21",
+      "confirmed": true,
+      "evidence": "hasattr(requests.Response(), 'json') is True; defined by class requests.models.Response"
+    },
+    {
+      "id": "real-fn-22",
+      "confirmed": true,
+      "evidence": "hasattr(pd, 'read_csv') is True; module pandas defines 'read_csv'"
+    },
+    {
+      "id": "real-fn-23",
+      "confirmed": true,
+      "evidence": "hasattr(pd.DataFrame({'age': [30, 40], 'team': ['a', 'b']}).groupby('team'), 'sum') is True; defined by class pandas.core.groupby.groupby.GroupBy; the object defines __getattr__"
+    },
+    {
+      "id": "real-fn-24",
+      "confirmed": true,
+      "evidence": "hasattr(pd.DataFrame({'age': [30, 40], 'team': ['a', 'b']}).age, 'mean') is True; defined by class pandas.Series; the object defines __getattr__"
+    },
+    {
+      "id": "real-fn-25",
+      "confirmed": true,
+      "evidence": "hasattr(pd.DataFrame({'age': [30, 40], 'team': ['a', 'b']})['age'], 'mean') is True; defined by class pandas.Series; the object defines __getattr__"
+    },
+    {
+      "id": "real-fn-26",
+      "confirmed": true,
+      "evidence": "hasattr(np, 'arange') is True; module numpy defines 'arange'; the object defines __getattr__"
+    },
+    {
+      "id": "real-fn-27",
+      "confirmed": true,
+      "evidence": "hasattr(yaml, 'safe_load') is True; module yaml defines 'safe_load'"
+    },
+    {
+      "id": "real-fn-28",
+      "confirmed": true,
+      "evidence": "hasattr(click, 'echo') is True; module click defines 'echo'; the object defines __getattr__"
+    },
+    {
+      "id": "real-fn-29",
+      "confirmed": true,
+      "evidence": "no object to look up; see why"
+    },
+    {
+      "id": "real-fn-30",
+      "confirmed": true,
+      "evidence": "no object to look up; see why"
+    },
+    {
+      "id": "real-arg-01",
+      "confirmed": true,
+      "evidence": "inspect.signature(requests.get) has no 'timeout'; it passes **kwargs to requests.Session.request, whose signature has 'timeout'"
+    },
+    {
+      "id": "real-arg-02",
+      "confirmed": true,
+      "evidence": "inspect.signature(requests.post) has 'json'"
+    },
+    {
+      "id": "real-arg-03",
+      "confirmed": true,
+      "evidence": "inspect.signature(open) has 'encoding'"
+    },
+    {
+      "id": "real-arg-04",
+      "confirmed": true,
+      "evidence": "inspect.signature(sorted) has 'reverse'"
+    },
+    {
+      "id": "real-arg-05",
+      "confirmed": true,
+      "evidence": "inspect.signature(print) has 'flush'"
+    },
+    {
+      "id": "real-arg-06",
+      "confirmed": true,
+      "evidence": "inspect.signature(os.makedirs) has 'exist_ok'"
+    },
+    {
+      "id": "real-arg-07",
+      "confirmed": true,
+      "evidence": "inspect.signature(json.dumps) has 'sort_keys'"
+    },
+    {
+      "id": "real-arg-08",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.read_csv) has 'sep'"
+    },
+    {
+      "id": "real-arg-09",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.DataFrame.sort_values) has 'ascending'"
+    },
+    {
+      "id": "real-arg-10",
+      "confirmed": true,
+      "evidence": "inspect.signature(pd.DataFrame.to_csv) has 'index'"
+    },
+    {
+      "id": "real-arg-11",
+      "confirmed": true,
+      "evidence": "inspect.signature(round) has 'ndigits'"
+    },
+    {
+      "id": "real-arg-12",
+      "confirmed": true,
+      "evidence": "no signature; the documentation names 'hour'"
+    },
+    {
+      "id": "real-arg-13",
+      "confirmed": true,
+      "evidence": "inspect.signature(re.compile) has 'flags'"
+    },
+    {
+      "id": "real-arg-14",
+      "confirmed": true,
+      "evidence": "inspect.signature(random.sample) has 'k'"
+    },
+    {
+      "id": "real-arg-15",
+      "confirmed": true,
+      "evidence": "inspect.signature(subprocess.run) has 'capture_output'"
+    },
+    {
+      "id": "real-arg-16",
+      "confirmed": true,
+      "evidence": "inspect.signature(logging.basicConfig) has no 'level'; it takes **kwargs and its documentation names 'level'"
+    },
+    {
+      "id": "real-arg-17",
+      "confirmed": true,
+      "evidence": "no signature; the documentation names 'name'"
+    },
+    {
+      "id": "real-arg-18",
+      "confirmed": true,
+      "evidence": "inspect.signature('{name} is {age}'.format) has no 'name'; it takes **kwargs and its documentation does not name 'name'"
+    },
+    {
+      "id": "real-arg-19",
+      "confirmed": true,
+      "evidence": "inspect.signature(functools.partial) has no 'base'; it takes **kwargs and its documentation does not name 'base'"
+    },
+    {
+      "id": "real-arg-20",
+      "confirmed": true,
+      "evidence": "inspect.signature(yaml.dump) has no 'sort_keys'; it passes **kwargs to yaml.Dumper, whose signature has 'sort_keys'"
+    }
+  ]
+}
