@@ -261,6 +261,33 @@ def test_repository_settings_cannot_start_programs(repo: Path) -> None:
     assert not textconv_ran.exists()
 
 
+def test_repository_filters_cannot_start_programs(repo: Path) -> None:
+    clean, clean_ran = marker_script(repo.parent, "clean")
+    process, process_ran = marker_script(repo.parent, "process")
+    write(repo, ".gitattributes", "a.py filter=evil\nb.py filter=with.dot\n")
+    write(repo, "a.py", FIVE)
+    write(repo, "b.py", FIVE)
+    commit(repo)  # before the filters exist, so committing does not start them
+    git(repo, "config", "filter.evil.clean", f"{clean.as_posix()} %f")
+    git(repo, "config", "filter.evil.required", "true")
+    git(repo, "config", "filter.with.dot.process", process.as_posix())
+    write(repo, "a.py", "L1\nl2\nl3\nl4\nl5\n")
+    write(repo, "b.py", "l1\nL2\nl3\nl4\nl5\n")
+
+    # Plain git does start both filters, so this test can tell the difference.
+    subprocess.run(["git", "-C", str(repo), "diff", "HEAD"], capture_output=True, check=False)
+    assert clean_ran.exists() and process_ran.exists()
+    clean_ran.unlink()
+    process_ran.unlink()
+
+    assert changed_files(repo) == [
+        ChangedFile("a.py", frozenset({1})),
+        ChangedFile("b.py", frozenset({2})),
+    ]
+    assert not clean_ran.exists()
+    assert not process_ran.exists()
+
+
 def symlink(link: Path, target: Path) -> None:
     try:
         link.symlink_to(target)
