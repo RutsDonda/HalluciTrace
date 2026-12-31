@@ -130,10 +130,15 @@ def confirm_argument(case: dict[str, Any]) -> tuple[bool, str]:
 
 
 def _doc_evidence(case: dict[str, Any], func: Any, keyword: str) -> tuple[bool, str]:
-    documented = re.search(rf"\b{re.escape(keyword)}\b", inspect.getdoc(func) or "") is not None
-    evidence = (
-        f"no signature; the documentation {'names' if documented else 'does not name'} {keyword!r}"
-    )
+    doc = inspect.getdoc(func) or ""
+    documented = re.search(rf"\b{re.escape(keyword)}\b", doc) is not None
+    names = "names" if documented else "does not name"
+    # Python 3.12 has no signature for some built-ins (str.format, functools.partial) and
+    # writes it as the documentation's first line instead, such as "S.format(*args, **kwargs)".
+    if re.match(r"[\w.]+\(.*\*\*\w+", doc):
+        evidence = f"no signature; its documentation shows **kwargs and {names} {keyword!r}"
+        return not case["expected"], evidence
+    evidence = f"no signature; the documentation {names} {keyword!r}"
     return documented != bool(case["expected"]), evidence
 
 
