@@ -21,12 +21,11 @@ from codecheck.packages import PyPI, check_imports, check_requirements
 # Control characters (keeping tab and newline) and the marks that reverse text direction.
 # In text from the repository they could move the cursor, clear the screen or hide words.
 CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
-VENVS = (".venv", "venv")
-INTERPRETERS = (Path("Scripts") / "python.exe", Path("bin") / "python")
 LIMITED = (
-    "No project Python found in {root} ({places}), so function checks are limited: they only "
-    "know the standard library and the packages installed with codecheck. "
-    "Use --python PATH to name the project's Python."
+    "No --python given, so function checks are limited: they only know the standard library "
+    "and the packages installed with codecheck. codecheck never starts a Python it finds "
+    "inside the repository, such as .venv, because that would run the repository's code. "
+    "Use --python PATH to name the project's Python yourself."
 )
 PROOF = "    proof: "
 
@@ -52,7 +51,7 @@ def main(argv: Sequence[str] | None = None, pypi: PyPI | None = None) -> int:
     started = time.perf_counter()
     try:
         root, changes = _changes(args.repo, args.base)
-        python, notes = _python(root, args.python)
+        python, notes = _python(args.python)
         sources, dependencies = _read(root, changes)
     except BadInput as error:
         print(f"codecheck: error: {clean(str(error))}", file=sys.stderr)
@@ -80,7 +79,9 @@ def _parser() -> argparse.ArgumentParser:
     command.add_argument(
         "--base", default="HEAD", help="compare with this revision (default: HEAD)"
     )
-    command.add_argument("--python", type=Path, help="the project's Python (default: its .venv)")
+    command.add_argument(
+        "--python", type=Path, help="the project's Python, such as .venv/bin/python"
+    )
     command.add_argument("--json", action="store_true", help="print the report as JSON")
     command.add_argument(
         "--offline", action="store_true", help="never ask PyPI; those packages become unknown"
@@ -103,26 +104,13 @@ def _changes(repo: Path, base: str) -> tuple[Path, list[ChangedFile]]:
         raise BadInput(f"cannot read the Git change in {repo}: {error}") from error
 
 
-def _python(root: Path, given: Path | None) -> tuple[Path, list[str]]:
-    """The project's Python, and a note when codecheck has to use its own instead."""
-    if given is not None:
-        if not given.is_file():
-            raise BadInput(f"there is no Python at {given}")
-        return given, []
-    found = find_python(root)
-    if found is not None:
-        return found, []
-    places = ", ".join(str(Path(venv) / exe) for venv in VENVS for exe in INTERPRETERS)
-    return Path(sys.executable), [LIMITED.format(root=root, places=places)]
-
-
-def find_python(root: Path) -> Path | None:
-    """The interpreter of a virtual environment kept in the repository, such as .venv."""
-    for venv in VENVS:
-        for exe in INTERPRETERS:
-            if (root / venv / exe).is_file():
-                return root / venv / exe
-    return None
+def _python(given: Path | None) -> tuple[Path, list[str]]:
+    """The Python the user named, or codecheck's own with a note. Never one from the repo."""
+    if given is None:
+        return Path(sys.executable), [LIMITED]
+    if not given.is_file():
+        raise BadInput(f"there is no Python at {given}")
+    return given, []
 
 
 def _read(root: Path, changes: list[ChangedFile]) -> tuple[list[Source], list[Source]]:
