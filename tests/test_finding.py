@@ -64,11 +64,33 @@ def test_unknown_severity_is_rejected(severity: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "file", ["", "app\\report.py", "/app/report.py", "C:/app/report.py", "../report.py"]
+    "file",
+    [
+        "",
+        "/app/report.py",
+        "C:/app/report.py",
+        "C:\\app\\report.py",
+        "\\\\server\\share\\report.py",
+        "../report.py",
+        "app/../../report.py",
+        "app\\..\\report.py",
+    ],
 )
-def test_file_must_be_relative_with_forward_slashes(file: str) -> None:
+def test_file_must_be_relative_without_dot_dot(file: str) -> None:
     with pytest.raises(ValueError, match="file"):
         make(file=file)
+
+
+@pytest.mark.parametrize(
+    ("given", "stored"),
+    [("app\\report.py", "app/report.py"), ("app\\sub/report.py", "app/sub/report.py")],
+)
+def test_backslashes_become_forward_slashes(given: str, stored: str) -> None:
+    assert make(file=given).file == stored
+
+
+def test_dots_inside_a_name_are_allowed() -> None:
+    assert make(file="app/v1..2.py").file == "app/v1..2.py"
 
 
 def test_to_dict_has_every_field() -> None:
@@ -85,8 +107,14 @@ def test_to_dict_has_every_field() -> None:
     }
 
 
-def test_dict_round_trip() -> None:
-    f = make(suggestion=None)
+@pytest.mark.parametrize("suggestion", ["sort_values", None])
+def test_dict_round_trip(suggestion: str | None) -> None:
+    f = make(suggestion=suggestion)
+    assert Finding.from_dict(f.to_dict()) == f
+
+
+def test_dict_round_trip_after_backslash_conversion() -> None:
+    f = make(file="app\\report.py")
     assert Finding.from_dict(f.to_dict()) == f
 
 
