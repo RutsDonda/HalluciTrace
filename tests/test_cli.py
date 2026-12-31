@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from codecheck.cli import clean, exit_code, find_python, main, no_network, render, run_checks
+from codecheck.cli import clean, exit_code, main, no_network, render, run_checks
 from codecheck.finding import CheckResult, Finding, Severity
 from codecheck.packages import PyPI, TopPackages
 
@@ -145,12 +145,22 @@ def test_a_crashing_check_fails_and_the_others_continue() -> None:
     assert results["semgrep"] == CheckResult(unknowns=("u",))
 
 
-def test_find_python(tmp_path: Path) -> None:
-    assert find_python(tmp_path) is None
-    windows = tmp_path / ".venv" / "Scripts" / "python.exe"
-    windows.parent.mkdir(parents=True)
-    windows.write_bytes(b"")
-    assert find_python(tmp_path) == windows
+def test_a_python_inside_the_repository_is_never_started(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # A repository could ship a fake .venv that runs anything. These files are not real
+    # programs, so starting one would make a check fail; codecheck must not even try.
+    for fake in (".venv/Scripts/python.exe", ".venv/bin/python", "venv/bin/python"):
+        (repo / fake).parent.mkdir(parents=True, exist_ok=True)
+        (repo / fake).write_text("not a program\n", encoding="utf-8")
+    (repo / "ok.py").write_text("import json\n\njson.parse('{}')\n", encoding="utf-8")
+    code = main(["diff", "--repo", str(repo), "--offline", "--json"])
+    report = json.loads(capsys.readouterr().out)
+    assert report["failures"] == {}
+    assert "function checks are limited" in report["notes"][0]
+    assert "--python" in report["notes"][0]
+    assert [f["rule"] for f in report["findings"]] == ["unknown-function"]  # json is stdlib
+    assert code == 1
 
 
 def test_offline_never_asks_pypi() -> None:
