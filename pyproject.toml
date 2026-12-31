@@ -28,6 +28,9 @@ version = { attr = "codecheck.__version__" }
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+codecheck = ["resources/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # "src" makes codecheck importable without installing; "." makes eval/ importable.
