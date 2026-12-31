@@ -1,4 +1,5 @@
 import subprocess
+import time
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -6,7 +7,7 @@ import pytest
 
 from codecheck import tools
 from codecheck.finding import CheckResult
-from codecheck.tools import RULES, Ran, check_all, pyright, ruff, run_command, semgrep
+from codecheck.tools import RULES, Ran, pyright, ruff, run_command, semgrep
 
 # Real output of each tool run on sample.py and broken.py in this folder (see sample.py).
 SAVED = Path(__file__).parent / "fixtures" / "tools"
@@ -51,6 +52,12 @@ def test_ruff_reads_saved_output() -> None:
     assert undefined.message == "Undefined name `undefined_name`"
     assert "sample.py:16:12" in undefined.proof
     assert "ruff check --isolated --select F" in undefined.proof
+    assert [f.subject for f in result.findings] == [
+        "not_a_real_package",
+        "unused",
+        "total",
+        "undefined_name",
+    ]
     assert result.unknowns == (
         "broken.py: ruff cannot parse it: Expected a parameter or the end of the parameter list",
     )
@@ -66,6 +73,12 @@ def test_pyright_reads_saved_output_and_drops_missing_imports() -> None:
     ]
     assert "pyright 1.1.414" in result.findings[-1].proof
     assert "sample.py:16:12" in result.findings[-1].proof
+    # The first quoted name in each message.
+    assert [f.subject for f in result.findings] == [
+        "Loader",
+        "Literal['not a number']",
+        "undefined_name",
+    ]
     assert result.unknowns == ('broken.py: pyright cannot parse it: "(" was not closed',)
 
 
@@ -82,6 +95,7 @@ def test_semgrep_reads_saved_output() -> None:
     assert sql.message.startswith("The SQL passed to execute() is built from strings")
     assert "semgrep 1.190.0" in sql.proof
     assert 'conn.execute("SELECT * FROM t WHERE name = \'" + user + "\'")' in sql.proof
+    assert sql.subject is None  # a pattern match names no function, so it joins nothing
     assert result.unknowns == ()
 
 
@@ -89,7 +103,9 @@ def test_commands_are_lists_with_absolute_paths() -> None:
     run = FakeRun(
         {"ruff": saved("ruff", 1), "pyright": saved("pyright", 1), "semgrep": saved("semgrep", 0)}
     )
-    check_all(SAVED, FILES, PYTHON, run=run)
+    ruff(SAVED, FILES, run=run)
+    pyright(SAVED, FILES, PYTHON, run=run)
+    semgrep(SAVED, FILES, run=run)
     paths = [str(SAVED.absolute() / name) for name in FILES]
     flags = ["--isolated", "--no-cache", "--select", "F", "--output-format", "json"]
     assert run.commands == [
@@ -126,21 +142,13 @@ def test_invalid_json_is_a_failure() -> None:
     assert result.failure.startswith("ruff did not print valid JSON")
 
 
-def test_missing_tool_and_timeout_are_failures_and_others_continue() -> None:
+def test_missing_tool_and_timeout_are_failures() -> None:
     run = FakeRun(
-        {
-            "ruff": FileNotFoundError("ruff"),
-            "pyright": subprocess.TimeoutExpired(["pyright"], 60),
-            "semgrep": saved("semgrep", 0),
-        }
+        {"ruff": FileNotFoundError("ruff"), "pyright": subprocess.TimeoutExpired(["pyright"], 60)}
     )
-    results = check_all(SAVED, FILES, PYTHON, run=run)
-    assert [r.failure for r in results] == [
-        "ruff is not installed",
-        "pyright took longer than 60 seconds",
-        None,
-    ]
-    assert len(results[2].findings) == 4
+    assert ruff(SAVED, FILES, run=run).failure == "ruff is not installed"
+    timed_out = pyright(SAVED, FILES, PYTHON, run=run)
+    assert timed_out.failure == "pyright took longer than 60 seconds"
 
 
 def test_ruff_files_it_could_not_read_are_unknown() -> None:
@@ -158,23 +166,40 @@ def test_semgrep_files_it_did_not_scan_are_unknown() -> None:
 
 def test_no_files_runs_nothing() -> None:
     run = FakeRun({})
-    assert check_all(SAVED, [], PYTHON, run=run) == (CheckResult(),) * 3
+    results = [ruff(SAVED, [], run), pyright(SAVED, [], PYTHON, run), semgrep(SAVED, [], run)]
+    assert results == [CheckResult()] * 3
     assert run.commands == []
 
 
-def test_run_command_uses_a_list_and_a_time_limit(monkeypatch: pytest.MonkeyPatch) -> None:
-    seen: dict[str, object] = {}
+def test_run_command_gives_back_output_and_exit_code(tmp_path: Path) -> None:
+    code = "import os, sys; print(os.getcwd()); print('ü', file=sys.stderr); sys.exit(3)"
+    ran = run_command(["python", "-X", "utf8", "-c", code], tmp_path)
+    assert (ran.code, ran.stderr) == (3, "ü\n")
+    assert Path(ran.stdout.strip()) == tmp_path
 
-    def fake_run(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
-        seen.update(kwargs, command=command)
-        return subprocess.CompletedProcess(command, 1, "[]", "")
 
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    assert run_command(["python", "-V"], SAVED) == Ran(1, "[]", "")
-    assert isinstance(seen["command"], list)
-    assert seen["timeout"] == 60
-    assert seen.get("shell", False) is False
-    assert seen["cwd"] == SAVED
+def test_run_command_stops_a_tool_at_the_time_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(tools, "TIMEOUT", 1)
+    started = time.monotonic()
+    with pytest.raises(subprocess.TimeoutExpired):
+        run_command(["python", "-c", "import time; time.sleep(30)"], tmp_path)
+    assert time.monotonic() - started < 15
+
+
+def test_run_command_does_not_wait_for_a_left_behind_process(tmp_path: Path) -> None:
+    # The tool starts a child that keeps the tool's output open, as Jedi's helper or
+    # Pyright's node process can. Waiting for the end of the output would wait for the child.
+    leave_child = (
+        "import subprocess, sys; "
+        "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(15)'], stdout=sys.stdout);"
+        "print('done')"
+    )
+    started = time.monotonic()
+    ran = run_command(["python", "-c", leave_child], tmp_path)
+    assert (ran.code, ran.stdout) == (0, "done\n")
+    assert time.monotonic() - started < 10
 
 
 # Our Semgrep rules: one bad and one good example each, all checked by one real Semgrep run.
