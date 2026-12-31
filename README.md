@@ -61,6 +61,8 @@ name, to learn which packages the project has installed.
 
 ## Install
 
+codecheck needs Python 3.12 or newer; it is developed and tested on 3.12.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
