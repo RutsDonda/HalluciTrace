@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-31T13:39:57+00:00",
+  "date": "2026-12-31T15:26:08+00:00",
   "versions": {
-    "python": "3.13.5",
+    "python": "3.12.10",
     "PyYAML": "6.0.5",
     "click": "8.4.2",
     "jedi": "0.20.2",
@@ -360,7 +360,7 @@
     {
       "id": "fake-fn-20",
       "confirmed": true,
-      "evidence": "hasattr(Path('notes.txt'), 'read') is False; none of its classes defines 'read' (pathlib._local.WindowsPath, pathlib._local.Path, pathlib._abc.PathBase, pathlib._local.PureWindowsPath, pathlib._local.PurePath, pathlib._abc.PurePathBase, builtins.object)"
+      "evidence": "hasattr(Path('notes.txt'), 'read') is False; none of its classes defines 'read' (pathlib.WindowsPath, pathlib.Path, pathlib.PureWindowsPath, pathlib.PurePath, builtins.object)"
     },
     {
       "id": "fake-fn-21",
@@ -835,22 +835,22 @@
     {
       "id": "real-fn-15",
       "confirmed": true,
-      "evidence": "hasattr(Path('notes.txt'), 'read_text') is True; defined by class pathlib._local.Path"
+      "evidence": "hasattr(Path('notes.txt'), 'read_text') is True; defined by class pathlib.Path"
     },
     {
       "id": "real-fn-16",
       "confirmed": true,
-      "evidence": "hasattr(Path('build') / 'out.txt', 'write_text') is True; defined by class pathlib._local.Path"
+      "evidence": "hasattr(Path('build') / 'out.txt', 'write_text') is True; defined by class pathlib.Path"
     },
     {
       "id": "real-fn-17",
       "confirmed": true,
-      "evidence": "hasattr(Path('build/out.txt').parent, 'mkdir') is True; defined by class pathlib._local.Path"
+      "evidence": "hasattr(Path('build/out.txt').parent, 'mkdir') is True; defined by class pathlib.Path"
     },
     {
       "id": "real-fn-18",
       "confirmed": true,
-      "evidence": "hasattr(Path.cwd().joinpath('data'), 'exists') is True; defined by class pathlib._abc.PathBase"
+      "evidence": "hasattr(Path.cwd().joinpath('data'), 'exists') is True; defined by class pathlib.Path"
     },
     {
       "id": "real-fn-19",
@@ -1000,12 +1000,12 @@
     {
       "id": "real-arg-18",
       "confirmed": true,
-      "evidence": "inspect.signature('{name} is {age}'.format) has no 'name'; it takes **kwargs and its documentation does not name 'name'"
+      "evidence": "no signature; its documentation shows **kwargs and does not name 'name'"
     },
     {
       "id": "real-arg-19",
       "confirmed": true,
-      "evidence": "inspect.signature(functools.partial) has no 'base'; it takes **kwargs and its documentation does not name 'base'"
+      "evidence": "no signature; its documentation shows **kwargs and does not name 'base'"
     },
     {
       "id": "real-arg-20",
