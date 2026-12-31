@@ -1,9 +1,9 @@
-"""Turn a Git change into Python files and the line numbers that were added or edited."""
+"""Turn a Git change into Python and dependency files and the lines that were added or edited."""
 
 import re
 import subprocess
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 ESCAPE = re.compile(rb"\\([0-7]{3}|.)")
@@ -26,7 +26,7 @@ class GitError(RuntimeError):
 
 @dataclass(frozen=True)
 class ChangedFile:
-    """A Python file and what changed in its new version. Line numbers start at 1.
+    """A Python or dependency file and what changed in its new version. Lines start at 1.
 
     `lines` holds added or edited lines. `deleted_after` holds the new line number after
     which lines were removed with nothing added in their place; 0 means the top of the file.
@@ -44,7 +44,7 @@ def changed_files(repo: Path, base: str = "HEAD") -> list[ChangedFile]:
     """Compare the working tree with `base`. Deleted files and pure renames are left out."""
     if not base or base.startswith("-"):
         raise ValueError(f"base must be a Git revision, not an option: {base!r}")
-    root = Path(_git(repo, "rev-parse", "--show-toplevel").strip()).resolve()
+    root = repository_root(repo)
     if base == "HEAD" and not _has_commits(root):
         base = _git(root, "hash-object", "-t", "tree", "--stdin").strip()  # the empty tree
     found = _tracked_changes(root, base) | _untracked_files(root)
@@ -54,6 +54,21 @@ def changed_files(repo: Path, base: str = "HEAD") -> list[ChangedFile]:
         if (lines or deleted) and _inside(root, path)
     ]
     return sorted(files, key=lambda f: f.path)
+
+
+def repository_root(repo: Path) -> Path:
+    """The top folder of the repository that `repo` is in. Changed paths are relative to it."""
+    return Path(_git(repo, "rev-parse", "--show-toplevel").strip()).resolve()
+
+
+def is_dependency_file(path: str) -> bool:
+    """requirements.txt, requirements-dev.txt and the like, or pyproject.toml."""
+    name = PurePosixPath(path).name
+    return name == "pyproject.toml" or (name.startswith("requirements") and name.endswith(".txt"))
+
+
+def _wanted(path: str) -> bool:
+    return path.endswith(".py") or is_dependency_file(path)
 
 
 def _run(repo: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
@@ -96,7 +111,7 @@ def _parse_diff(text: str) -> Changes:
             path = _new_path(line[4:])
         elif line.startswith("@@"):
             in_header = False
-            if path is not None and path.endswith(".py"):
+            if path is not None and _wanted(path):
                 lines, deleted = changes.setdefault(path, (set(), set()))
                 start, count = _hunk(line)
                 if count:
@@ -137,8 +152,8 @@ def _unescape(match: re.Match[bytes]) -> bytes:
 def _untracked_files(root: Path) -> Changes:
     # -z gives raw names separated by NUL, so spaces, quotes and Gujarati need no unquoting.
     names = _git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
-    python = [name for name in names if name.endswith(".py") and _inside(root, name)]
-    return {name: (_all_lines(root / name), set()) for name in python}
+    wanted = [name for name in names if _wanted(name) and _inside(root, name)]
+    return {name: (_all_lines(root / name), set()) for name in wanted}
 
 
 def _inside(root: Path, name: str) -> bool:
