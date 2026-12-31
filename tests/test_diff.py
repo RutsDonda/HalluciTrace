@@ -25,10 +25,13 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     # Ignore the developer's own Git settings so every run sees the same Git.
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-    git(tmp_path, "init", "-q")
-    git(tmp_path, "config", "user.name", "Test")
-    git(tmp_path, "config", "user.email", "test@example.com")
-    return tmp_path
+    # The repository sits one folder down, so tmp_path itself is "outside the repository".
+    root = tmp_path / "repo"
+    root.mkdir()
+    git(root, "init", "-q")
+    git(root, "config", "user.name", "Test")
+    git(root, "config", "user.email", "test@example.com")
+    return root
 
 
 FIVE = "l1\nl2\nl3\nl4\nl5\n"
@@ -80,11 +83,36 @@ def test_deleted_file_is_left_out(repo: Path) -> None:
     assert changed_files(repo) == []
 
 
-def test_only_deleted_lines_is_left_out(repo: Path) -> None:
+@pytest.mark.parametrize(
+    ("new_text", "deleted_after"),
+    [
+        ("l1\nl2\nl4\nl5\n", {2}),  # l3 removed: the gap is after new line 2
+        ("l2\nl3\nl4\nl5\n", {0}),  # l1 removed: the gap is before line 1
+        ("l1\nl2\nl3\nl4\n", {4}),  # l5 removed: the gap is after the last line
+        ("l1\nl3\nl5\n", {1, 2}),  # two separate gaps
+    ],
+)
+def test_deletion_only_reports_where_lines_were_removed(
+    repo: Path, new_text: str, deleted_after: set[int]
+) -> None:
     write(repo, "a.py", FIVE)
     commit(repo)
-    write(repo, "a.py", "l1\nl2\nl4\nl5\n")
-    assert changed_files(repo) == []
+    write(repo, "a.py", new_text)
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset(), frozenset(deleted_after))]
+
+
+def test_edit_and_deletion_in_one_file(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "L1\nl2\nl3\nl5\n")
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset({1}), frozenset({3}))]
+
+
+def test_replacing_lines_is_an_edit_not_a_deletion(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "l1\nNEW\nl4\nl5\n")
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset({2}))]
 
 
 def test_renamed_and_edited_file_uses_new_name(repo: Path) -> None:
@@ -102,7 +130,9 @@ def test_pure_rename_has_no_changed_lines(repo: Path) -> None:
     assert changed_files(repo) == []
 
 
-@pytest.mark.parametrize("name", ["my file.py", "dir with space/a b.py", "નમસ્તે.py"])
+@pytest.mark.parametrize(
+    "name", ["my file.py", "dir with space/a b.py", "નમસ્તે.py", "ગુજરાતી/ફાઇલ.py"]
+)
 def test_unusual_file_names(repo: Path, name: str) -> None:
     (repo / name).parent.mkdir(exist_ok=True)
     write(repo, name, FIVE)
@@ -111,11 +141,19 @@ def test_unusual_file_names(repo: Path, name: str) -> None:
     assert changed_files(repo) == [ChangedFile(name, frozenset({3}))]
 
 
-def test_untracked_file_with_space_in_name(repo: Path) -> None:
-    write(repo, "my file.py", "x = 1\n")
+@pytest.mark.parametrize("name", ["new file.py", "નવી ફાઇલ.py"])
+def test_untracked_file_with_unusual_name(repo: Path, name: str) -> None:
+    write(repo, "a.py", "x = 1\n")
     commit(repo)
-    write(repo, "new file.py", "x = 1\n")
-    assert changed_files(repo) == [ChangedFile("new file.py", frozenset({1}))]
+    write(repo, name, "x = 1\n")
+    assert changed_files(repo) == [ChangedFile(name, frozenset({1}))]
+
+
+def test_deletion_in_gujarati_named_file(repo: Path) -> None:
+    write(repo, "નમસ્તે.py", FIVE)
+    commit(repo)
+    write(repo, "નમસ્તે.py", "l1\nl2\nl3\nl4\n")
+    assert changed_files(repo) == [ChangedFile("નમસ્તે.py", frozenset(), frozenset({4}))]
 
 
 def test_non_python_files_are_skipped(repo: Path) -> None:
@@ -172,6 +210,73 @@ def test_diff_text_that_looks_like_a_header_is_not_a_file(repo: Path) -> None:
     # A removed line "-- x" prints as "--- x"; an added "++ b/z.py" prints as "+++ b/z.py".
     write(repo, "a.py", "++ b/z.py\nkeep\n")
     assert changed_files(repo) == [ChangedFile("a.py", frozenset({1}))]
+
+
+def marker_script(folder: Path, name: str) -> tuple[Path, Path]:
+    """A program that leaves a marker file behind if Git ever starts it."""
+    marker = folder / f"{name}.ran"
+    script = folder / f"{name}.sh"
+    script.write_text(f'#!/bin/sh\necho ran > "{marker.as_posix()}"\ncat "$1"\n', newline="\n")
+    script.chmod(0o755)
+    return script, marker
+
+
+def test_repository_settings_cannot_start_programs(repo: Path) -> None:
+    fsmonitor, fsmonitor_ran = marker_script(repo.parent, "fsmonitor")
+    textconv, textconv_ran = marker_script(repo.parent, "textconv")
+    git(repo, "config", "core.fsmonitor", fsmonitor.as_posix())
+    git(repo, "config", "diff.evil.textconv", textconv.as_posix())
+    write(repo, ".gitattributes", "*.py diff=evil\n")
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "L1\nl2\nl3\nl4\nl5\n")
+
+    # Plain git does start both programs, so this test can tell the difference.
+    git(repo, "diff", "HEAD")
+    assert fsmonitor_ran.exists() and textconv_ran.exists()
+    fsmonitor_ran.unlink()
+    textconv_ran.unlink()
+
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset({1}))]
+    assert not fsmonitor_ran.exists()
+    assert not textconv_ran.exists()
+
+
+def symlink(link: Path, target: Path) -> None:
+    try:
+        link.symlink_to(target)
+    except OSError as error:  # Windows needs Developer Mode or admin rights for symlinks.
+        pytest.skip(f"cannot create symbolic links here: {error}")
+
+
+def test_untracked_symlink_outside_repository_is_not_followed(repo: Path) -> None:
+    outside = repo.parent / "secret.py"
+    outside.write_text("password = 'x'\n", encoding="utf-8")
+    symlink(repo / "link.py", outside)
+    assert changed_files(repo) == []
+
+
+def test_tracked_symlink_moved_outside_repository_is_dropped(repo: Path) -> None:
+    write(repo, "real.py", "x = 1\n")
+    symlink(repo / "link.py", Path("real.py"))
+    commit(repo)
+    (repo / "link.py").unlink()
+    outside = repo.parent / "secret.py"
+    outside.write_text("password = 'x'\n", encoding="utf-8")
+    symlink(repo / "link.py", outside)
+    assert changed_files(repo) == []
+
+
+def test_symlink_inside_repository_is_followed(repo: Path) -> None:
+    write(repo, "a.py", "x = 1\n")
+    commit(repo)
+    (repo / "pkg").mkdir()
+    write(repo, "pkg/real.py", "y = 2\nz = 3\n")
+    symlink(repo / "link.py", Path("pkg/real.py"))
+    assert changed_files(repo) == [
+        ChangedFile("link.py", frozenset({1, 2})),
+        ChangedFile("pkg/real.py", frozenset({1, 2})),
+    ]
 
 
 @pytest.mark.parametrize("base", ["-p", "--output=x", "--"])
