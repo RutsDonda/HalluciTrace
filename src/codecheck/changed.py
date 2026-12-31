@@ -45,13 +45,19 @@ class ChangedCode:
     has_syntax_error: bool
 
 
-def analyse(source: str, changed: AbstractSet[int]) -> ChangedCode:
-    """Return what touches the changed lines. A node counts if any of its lines changed."""
+def analyse(
+    source: str, changed: AbstractSet[int], deleted_after: AbstractSet[int] = frozenset()
+) -> ChangedCode:
+    """Return what touches the changed lines. A node counts if any of its lines changed.
+
+    `deleted_after` holds line numbers after which lines were only removed. They mark the
+    function around them as changed, but add no imports or calls: there is no new code.
+    """
     data = source.encode("utf-8")
     tree = PARSER.parse(data)
     nodes = list(_walk(tree.root_node))
     return ChangedCode(
-        functions=_functions(nodes, changed),
+        functions=_functions(nodes, changed, deleted_after),
         imports=_imports(nodes, changed),
         calls=_calls(nodes, changed, data.split(b"\n")),
         has_syntax_error=tree.root_node.has_error,
@@ -80,16 +86,20 @@ def _name(node: Node) -> str:
     return "".join(_text(node).split())
 
 
-def _functions(nodes: list[Node], changed: AbstractSet[int]) -> tuple[Function, ...]:
+def _functions(
+    nodes: list[Node], changed: AbstractSet[int], deleted_after: AbstractSet[int]
+) -> tuple[Function, ...]:
     found = []
     for node in nodes:
         if node.type != "function_definition":
             continue
         parent = node.parent
         outer = parent if parent is not None and parent.type == "decorated_definition" else node
-        if _touches(outer, changed):
-            lines = (outer.start_point.row + 1, outer.end_point.row + 1)
-            found.append(Function(_qualified_name(node), *lines))
+        start, end = outer.start_point.row + 1, outer.end_point.row + 1
+        # A deletion after line d sits between d and d + 1. It belongs to the function when
+        # start <= d <= end; d == end is where removing the function's last lines leaves it.
+        if _touches(outer, changed) or any(start <= d <= end for d in deleted_after):
+            found.append(Function(_qualified_name(node), start, end))
     return tuple(found)
 
 
