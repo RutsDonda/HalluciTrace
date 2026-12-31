@@ -1,0 +1,164 @@
+[
+  {
+    "cell": null,
+    "code": "invalid-syntax",
+    "end_location": {
+      "column": 13,
+      "row": 1
+    },
+    "filename": "E:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 1
+    },
+    "message": "Expected a parameter or the end of the parameter list",
+    "name": "invalid-syntax",
+    "noqa_row": null,
+    "severity": "error",
+    "url": null
+  },
+  {
+    "cell": null,
+    "code": "invalid-syntax",
+    "end_location": {
+      "column": 1,
+      "row": 2
+    },
+    "filename": "E:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1
+    },
+    "message": "Expected `)`, found newline",
+    "name": "invalid-syntax",
+    "noqa_row": null,
+    "severity": "error",
+    "url": null
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 26,
+      "row": 5
+    },
+    "filename": "E:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 5
+          }
+        }
+      ],
+      "message": "Remove unused import: `not_a_real_package`"
+    },
+    "location": {
+      "column": 8,
+      "row": 5
+    },
+    "message": "`not_a_real_package` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 11,
+      "row": 10
+    },
+    "filename": "E:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 10
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `unused`"
+    },
+    "location": {
+      "column": 5,
+      "row": 10
+    },
+    "message": "Local variable `unused` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 10,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 10,
+      "row": 15
+    },
+    "filename": "E:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 16
+          },
+          "location": {
+            "column": 1,
+            "row": 15
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `total`"
+    },
+    "location": {
+      "column": 5,
+      "row": 15
+    },
+    "message": "Local variable `total` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 26,
+      "row": 16
+    },
+    "filename": "E:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 16
+    },
+    "message": "Undefined name `undefined_name`",
+    "name": "undefined-name",
+    "noqa_row": 16,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  }
+]

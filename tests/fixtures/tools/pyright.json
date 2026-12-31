@@ -1,0 +1,183 @@
+{
+    "version": "1.1.414",
+    "time": "1798712205768",
+    "generalDiagnostics": [
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+            "severity": "error",
+            "message": "\"(\" was not closed",
+            "range": {
+                "start": {
+                    "line": 0,
+                    "character": 10
+                },
+                "end": {
+                    "line": 0,
+                    "character": 11
+                }
+            }
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+            "severity": "error",
+            "message": "Expected parameter name",
+            "range": {
+                "start": {
+                    "line": 0,
+                    "character": 11
+                },
+                "end": {
+                    "line": 0,
+                    "character": 12
+                }
+            }
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+            "severity": "error",
+            "message": "Position-only parameter separator not allowed as first parameter",
+            "range": {
+                "start": {
+                    "line": 0,
+                    "character": 11
+                },
+                "end": {
+                    "line": 1,
+                    "character": 10
+                }
+            }
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+            "severity": "error",
+            "message": "Expected expression",
+            "range": {
+                "start": {
+                    "line": 1,
+                    "character": 4
+                },
+                "end": {
+                    "line": 1,
+                    "character": 10
+                }
+            }
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+            "severity": "error",
+            "message": "Expected \":\"",
+            "range": {
+                "start": {
+                    "line": 2,
+                    "character": 0
+                },
+                "end": {
+                    "line": 2,
+                    "character": 0
+                }
+            }
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+            "severity": "error",
+            "message": "Expected expression",
+            "range": {
+                "start": {
+                    "line": 2,
+                    "character": 0
+                },
+                "end": {
+                    "line": 2,
+                    "character": 0
+                }
+            }
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\broken.py",
+            "severity": "error",
+            "message": "Statements must be separated by newlines or semicolons",
+            "range": {
+                "start": {
+                    "line": 2,
+                    "character": 0
+                },
+                "end": {
+                    "line": 2,
+                    "character": 0
+                }
+            }
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+            "severity": "error",
+            "message": "Import \"not_a_real_package\" could not be resolved",
+            "range": {
+                "start": {
+                    "line": 4,
+                    "character": 7
+                },
+                "end": {
+                    "line": 4,
+                    "character": 25
+                }
+            },
+            "rule": "reportMissingImports"
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+            "severity": "error",
+            "message": "Argument missing for parameter \"Loader\"",
+            "range": {
+                "start": {
+                    "line": 13,
+                    "character": 4
+                },
+                "end": {
+                    "line": 13,
+                    "character": 19
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+            "severity": "error",
+            "message": "Type \"Literal['not a number']\" is not assignable to declared type \"int\"\n  \"Literal['not a number']\" is not assignable to \"int\"",
+            "range": {
+                "start": {
+                    "line": 14,
+                    "character": 17
+                },
+                "end": {
+                    "line": 14,
+                    "character": 31
+                }
+            },
+            "rule": "reportAssignmentType"
+        },
+        {
+            "file": "e:\\project\\HalluciTrace\\.claude\\worktrees\\functions-check\\tests\\fixtures\\tools\\sample.py",
+            "severity": "error",
+            "message": "\"undefined_name\" is not defined",
+            "range": {
+                "start": {
+                    "line": 15,
+                    "character": 11
+                },
+                "end": {
+                    "line": 15,
+                    "character": 25
+                }
+            },
+            "rule": "reportUndefinedVariable"
+        }
+    ],
+    "summary": {
+        "filesAnalyzed": 2,
+        "errorCount": 11,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 0.901
+    }
+}
+
