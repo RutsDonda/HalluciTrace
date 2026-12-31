@@ -1,0 +1,207 @@
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from codecheck.diff import ChangedFile, GitError, _unquote, changed_files
+
+
+def git(repo: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+
+def write(repo: Path, name: str, text: str) -> None:
+    (repo / name).write_text(text, encoding="utf-8", newline="\n")
+
+
+def commit(repo: Path, message: str = "c") -> None:
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", message)
+
+
+@pytest.fixture
+def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    # Ignore the developer's own Git settings so every run sees the same Git.
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "config", "user.name", "Test")
+    git(tmp_path, "config", "user.email", "test@example.com")
+    return tmp_path
+
+
+FIVE = "l1\nl2\nl3\nl4\nl5\n"
+
+
+def test_edited_and_added_lines(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "l1\nL2\nl3\nl4\nnew\nl5\n")
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset({2, 5}))]
+
+
+def test_unstaged_and_staged_edits_both_count(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "L1\nl2\nl3\nl4\nl5\n")
+    git(repo, "add", "a.py")
+    write(repo, "a.py", "L1\nl2\nl3\nl4\nL5\n")
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset({1, 5}))]
+
+
+def test_untracked_file_counts_every_line(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "new.py", "x = 1\ny = 2\nz = 3")  # no newline at the end
+    assert changed_files(repo) == [ChangedFile("new.py", frozenset({1, 2, 3}))]
+
+
+def test_ignored_and_empty_untracked_files_are_skipped(repo: Path) -> None:
+    write(repo, ".gitignore", "skip.py\n")
+    commit(repo)
+    write(repo, "skip.py", "x = 1\n")
+    write(repo, "empty.py", "")
+    assert changed_files(repo) == []
+
+
+def test_staged_new_file_counts_every_line(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "b.py", "x = 1\ny = 2\n")
+    git(repo, "add", "b.py")
+    assert changed_files(repo) == [ChangedFile("b.py", frozenset({1, 2}))]
+
+
+def test_deleted_file_is_left_out(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    (repo / "a.py").unlink()
+    assert changed_files(repo) == []
+
+
+def test_only_deleted_lines_is_left_out(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "l1\nl2\nl4\nl5\n")
+    assert changed_files(repo) == []
+
+
+def test_renamed_and_edited_file_uses_new_name(repo: Path) -> None:
+    write(repo, "old.py", FIVE)
+    commit(repo)
+    git(repo, "mv", "old.py", "new.py")
+    write(repo, "new.py", "L1\nl2\nl3\nl4\nl5\n")
+    assert changed_files(repo) == [ChangedFile("new.py", frozenset({1}))]
+
+
+def test_pure_rename_has_no_changed_lines(repo: Path) -> None:
+    write(repo, "old.py", FIVE)
+    commit(repo)
+    git(repo, "mv", "old.py", "new.py")
+    assert changed_files(repo) == []
+
+
+@pytest.mark.parametrize("name", ["my file.py", "dir with space/a b.py", "નમસ્તે.py"])
+def test_unusual_file_names(repo: Path, name: str) -> None:
+    (repo / name).parent.mkdir(exist_ok=True)
+    write(repo, name, FIVE)
+    commit(repo)
+    write(repo, name, "l1\nl2\nL3\nl4\nl5\n")
+    assert changed_files(repo) == [ChangedFile(name, frozenset({3}))]
+
+
+def test_untracked_file_with_space_in_name(repo: Path) -> None:
+    write(repo, "my file.py", "x = 1\n")
+    commit(repo)
+    write(repo, "new file.py", "x = 1\n")
+    assert changed_files(repo) == [ChangedFile("new file.py", frozenset({1}))]
+
+
+def test_non_python_files_are_skipped(repo: Path) -> None:
+    write(repo, "README.md", "a\n")
+    commit(repo)
+    write(repo, "README.md", "b\n")
+    write(repo, "notes.txt", "c\n")
+    assert changed_files(repo) == []
+
+
+def test_repository_with_no_commits(repo: Path) -> None:
+    write(repo, "staged.py", "a = 1\nb = 2\n")
+    git(repo, "add", "staged.py")
+    write(repo, "loose.py", "c = 3\n")
+    assert changed_files(repo) == [
+        ChangedFile("loose.py", frozenset({1})),
+        ChangedFile("staged.py", frozenset({1, 2})),
+    ]
+
+
+def test_older_base_includes_committed_changes(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "L1\nl2\nl3\nl4\nl5\n")
+    commit(repo)
+    write(repo, "a.py", "L1\nl2\nl3\nl4\nL5\n")
+    assert changed_files(repo, "HEAD~1") == [ChangedFile("a.py", frozenset({1, 5}))]
+
+
+def test_subdirectory_path_reports_paths_from_repository_root(repo: Path) -> None:
+    (repo / "pkg").mkdir()
+    write(repo, "pkg/a.py", FIVE)
+    commit(repo)
+    write(repo, "pkg/a.py", "L1\nl2\nl3\nl4\nl5\n")
+    write(repo, "top.py", "x = 1\n")
+    assert changed_files(repo / "pkg") == [
+        ChangedFile("pkg/a.py", frozenset({1})),
+        ChangedFile("top.py", frozenset({1})),
+    ]
+
+
+def test_user_diff_settings_do_not_change_the_result(repo: Path) -> None:
+    git(repo, "config", "diff.noprefix", "true")
+    git(repo, "config", "color.diff", "always")
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    write(repo, "a.py", "L1\nl2\nl3\nl4\nl5\n")
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset({1}))]
+
+
+def test_diff_text_that_looks_like_a_header_is_not_a_file(repo: Path) -> None:
+    write(repo, "a.py", "-- x\nkeep\n")
+    commit(repo)
+    # A removed line "-- x" prints as "--- x"; an added "++ b/z.py" prints as "+++ b/z.py".
+    write(repo, "a.py", "++ b/z.py\nkeep\n")
+    assert changed_files(repo) == [ChangedFile("a.py", frozenset({1}))]
+
+
+@pytest.mark.parametrize("base", ["-p", "--output=x", "--"])
+def test_base_that_looks_like_an_option_is_rejected(repo: Path, base: str) -> None:
+    with pytest.raises(ValueError, match="base"):
+        changed_files(repo, base)
+
+
+def test_unknown_base_raises_git_error(repo: Path) -> None:
+    write(repo, "a.py", FIVE)
+    commit(repo)
+    with pytest.raises(GitError):
+        changed_files(repo, "no-such-branch")
+
+
+def test_folder_that_is_not_a_repository(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+    with pytest.raises(GitError):
+        changed_files(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("quoted", "plain"),
+    [
+        ("a.py", "a.py"),
+        ('"tab\\there.py"', "tab\there.py"),
+        ('"say \\"hi\\".py"', 'say "hi".py'),
+        ('"back\\\\slash.py"', "back\\slash.py"),
+        ('"\\340\\252\\250.py"', "ન.py"),
+    ],
+)
+def test_unquote_git_c_style_names(quoted: str, plain: str) -> None:
+    assert _unquote(quoted) == plain
