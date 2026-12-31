@@ -30,7 +30,7 @@ version = { attr = "codecheck.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-codecheck = ["resources/*.json"]
+codecheck = ["resources/*.json", "rules/*.yml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -40,3 +40,5 @@ pythonpath = ["src", "."]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Code the tools are run on in tests/test_tools.py; it is broken on purpose.
+extend-exclude = ["tests/fixtures/tools"]

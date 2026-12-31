@@ -1,0 +1,60 @@
+rules:
+  - id: sql-built-from-strings
+    languages: [python]
+    severity: ERROR
+    message: >-
+      The SQL passed to $FUNC() is built from strings, so values can change the query
+      (SQL injection). Pass the values as parameters instead.
+    patterns:
+      - pattern-either:
+          - pattern: $DB.$FUNC($A + $B, ...)
+          - pattern: $DB.$FUNC(f"...", ...)
+          - pattern: $DB.$FUNC($A % $B, ...)
+          - pattern: $DB.$FUNC($A.format(...), ...)
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: ^(execute|executemany)$
+      - pattern-not: $DB.$FUNC("..." + "...", ...)
+      - pattern-not: $DB.$FUNC("..." % "...", ...)
+
+  - id: subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: >-
+      subprocess.$FUNC() runs a command built at run time through the shell (shell=True), so
+      its input can run other commands. Pass a list of arguments without shell=True.
+    patterns:
+      - pattern: subprocess.$FUNC($CMD, ..., shell=True, ...)
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: ^(run|call|check_call|check_output|Popen)$
+      - pattern-not: subprocess.$FUNC("...", ..., shell=True, ...)
+
+  - id: eval-on-input
+    languages: [python]
+    severity: ERROR
+    message: >-
+      $FUNC() runs code that is not a constant, so its input can run any Python code.
+    patterns:
+      - pattern-either:
+          - pattern: eval($X, ...)
+          - pattern: exec($X, ...)
+      - pattern: $FUNC(...)
+      - pattern-not: $FUNC("...", ...)
+
+  - id: yaml-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: >-
+      yaml.load() without a safe loader can build any Python object from the input.
+      Use yaml.safe_load() or Loader=yaml.SafeLoader.
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader, ...)
+      - pattern-not: yaml.load(..., Loader=yaml.CSafeLoader, ...)
+      - pattern-not: yaml.load(..., Loader=yaml.BaseLoader, ...)
+      - pattern-not: yaml.load(..., Loader=yaml.CBaseLoader, ...)
+      - pattern-not: yaml.load($S, yaml.SafeLoader)
+      - pattern-not: yaml.load($S, yaml.CSafeLoader)
+      - pattern-not: yaml.load($S, yaml.BaseLoader)
+      - pattern-not: yaml.load($S, yaml.CBaseLoader)
