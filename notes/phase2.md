@@ -18,8 +18,11 @@ One run of the 200 cases, saved in `results/planted.json`.
 | Cases marked unknown | 8 (`fake-arg-19`, `real-fn-16`, `real-fn-17`, `real-fn-18`, `real-fn-24`, `real-fn-26`, `real-fn-29`, `real-arg-20`) |
 | Checks that failed | 0 |
 
-Run on 2026-12-31T13:49:57Z, code at commit `5c10129` (recorded as `5c10129…-dirty`: the only
-uncommitted file was `results/planted-practice.json`, written just before; no code had changed).
+Run on 2026-12-31T14:53:44Z from a clean checkout at commit `f06a79f`, with `codecheck` imported
+from that checkout's `src/` (both recorded in the results). Every case's result is the same as in
+the first run (commit `5c10129`, recorded as `-dirty` because `results/planted-practice.json` had
+just been written). Python 3.13.5 was used, but AGENTS.md asks for 3.12, which is not installed
+on this machine, so these numbers are not yet confirmed on 3.12.
 Python 3.13.5, codecheck 0.1.0, jedi 0.20.2, ruff 0.17.8, pyright 1.1.414, semgrep 1.190.0,
 pandas 3.1.2, numpy 2.5.5, requests 2.34.2, PyYAML 6.0.5. PyPI was asked live.
 

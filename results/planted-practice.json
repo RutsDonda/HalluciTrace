@@ -248,7 +248,8 @@
     "requests": "2.34.2",
     "PyYAML": "6.0.5"
   },
-  "date": "2026-12-31T13:49:32+00:00",
-  "git_commit": "5c10129a66e554dac0d3f8f513685dd226f3d346",
+  "date": "2026-12-31T14:57:27+00:00",
+  "git_commit": "f06a79f76c325e218a912f726148a6a619ddb25f",
+  "codecheck_source": "E:\\project\\HalluciTrace\\.claude\\worktrees\\cli-diff\\src\\codecheck",
   "offline": false
 }
