@@ -124,6 +124,9 @@ python -m eval.planted --cases benchmarks/practice.jsonl --out results/planted-p
 python benchmarks/confirm.py benchmarks/planted.jsonl benchmarks/practice.jsonl
 ```
 
-`eval/planted.py` imports the installed `codecheck`. An editable install made from another
-checkout would run that checkout's code instead; check with
-`python -c "import codecheck; print(codecheck.__file__)"`.
+Run these from the checkout's root folder. `eval/planted.py` records the git commit of the current
+folder, so it stops unless `codecheck` was imported from that folder's `src/codecheck`. Without
+this check, an editable install made from another checkout (for example `main`, when running in a
+worktree) ran that checkout's code: a rerun in this worktree gave 6 false alarms instead of 2,
+while recording this branch's commit. If it stops, run with `PYTHONPATH=src`. The folder that was
+used is saved as `codecheck_source` in the results.
