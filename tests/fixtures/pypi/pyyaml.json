@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "PyYAML",
+    "version": "6.0.5"
+  },
+  "releases": {
+    "3.01": [],
+    "3.10": [
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "00173b822893a1789a025d3f676a381338516a8f65e686d915b0834ecc9b4979",
+          "md5": "74c94a383886519e9e7b3dd1ee540247",
+          "sha256": "e713da45c96ca53a3a8b48140d4120374db622df16ab71759c9ceb5b8d46fe7c"
+        },
+        "downloads": -1,
+        "filename": "PyYAML-3.10.tar.gz",
+        "has_sig": false,
+        "md5_digest": "74c94a383886519e9e7b3dd1ee540247",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": null,
+        "size": 241524,
+        "upload_time": "2011-07-01T22:59:26",
+        "upload_time_iso_8601": "2011-07-01T22:59:26.759009Z",
+        "url": "https://files.pythonhosted.org/packages/00/17/3b822893a1789a025d3f676a381338516a8f65e686d915b0834ecc9b4979/PyYAML-3.10.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "6.0.5": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "a1784fe204710a47f24ede2e0416a0a809f65d254aa8ed3b21cd125cbab5164a"
+        },
+        "digests": {
+          "blake2b_256": "5d43ced167f977a404e650ac78cd380d902907196d785e81987e56325dd67ea6",
+          "md5": "5402dd5f4340fad377f0bb6f8ea7da25",
+          "sha256": "7ee8c95b9882fd00cc32ef3bb61a1cce63d373f70ccc486b669ae2b97a87516e"
+        },
+        "downloads": -1,
+        "filename": "pyyaml-6.0.5-cp310-cp310-macosx_10_15_x86_64.whl",
+        "has_sig": false,
+        "md5_digest": "5402dd5f4340fad377f0bb6f8ea7da25",
+        "packagetype": "bdist_wheel",
+        "python_version": "cp310",
+        "requires_python": ">=3.10",
+        "size": 191690,
+        "upload_time": "2026-12-15T00:31:17",
+        "upload_time_iso_8601": "2026-12-15T00:31:17.357270Z",
+        "url": "https://files.pythonhosted.org/packages/5d/43/ced167f977a404e650ac78cd380d902907196d785e81987e56325dd67ea6/pyyaml-6.0.5-cp310-cp310-macosx_10_15_x86_64.whl",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "a1784fe204710a47f24ede2e0416a0a809f65d254aa8ed3b21cd125cbab5164a"
+      },
+      "digests": {
+        "blake2b_256": "5d43ced167f977a404e650ac78cd380d902907196d785e81987e56325dd67ea6",
+        "md5": "5402dd5f4340fad377f0bb6f8ea7da25",
+        "sha256": "7ee8c95b9882fd00cc32ef3bb61a1cce63d373f70ccc486b669ae2b97a87516e"
+      },
+      "downloads": -1,
+      "filename": "pyyaml-6.0.5-cp310-cp310-macosx_10_15_x86_64.whl",
+      "has_sig": false,
+      "md5_digest": "5402dd5f4340fad377f0bb6f8ea7da25",
+      "packagetype": "bdist_wheel",
+      "python_version": "cp310",
+      "requires_python": ">=3.10",
+      "size": 191690,
+      "upload_time": "2026-12-15T00:31:17",
+      "upload_time_iso_8601": "2026-12-15T00:31:17.357270Z",
+      "url": "https://files.pythonhosted.org/packages/5d/43/ced167f977a404e650ac78cd380d902907196d785e81987e56325dd67ea6/pyyaml-6.0.5-cp310-cp310-macosx_10_15_x86_64.whl",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ]
+}
