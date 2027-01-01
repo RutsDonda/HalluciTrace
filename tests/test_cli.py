@@ -186,14 +186,15 @@ def test_end_to_end_reports_package_function_and_sql(
     argv = ["diff", "--repo", str(repo), "--python", sys.executable, "--json"]
     code = main(argv, pypi=fake_pypi(tmp_path))
     report = json.loads(capsys.readouterr().out)
-    found = [(f["file"], f["line"], f["check"], f["rule"]) for f in report["findings"]]
+    found = [(f["line"], f["check"], f["rule"], f["severity"]) for f in report["findings"]]
+    # Errors come first. The import name is not a known PyPI name, so a 404 only warns.
     assert found == [
-        ("app.py", 4, "packages", "unknown-package"),
-        ("app.py", 8, "functions", "unknown-function"),
-        ("app.py", 9, "semgrep", "sql-built-from-strings"),
+        (8, "functions", "unknown-function", "error"),
+        (9, "semgrep", "sql-built-from-strings", "error"),
+        (4, "packages", "unknown-package", "warning"),
     ]
     # Pyright also saw json.parse; its proof was joined into the same finding.
-    assert "pyright/" in report["findings"][1]["proof"]
+    assert "pyright/" in report["findings"][0]["proof"]
     assert report["failures"] == {}
     # Jedi cannot know a module that does not exist, so its .run() call is unknown, not a bug.
     assert "functions: app.py:10: cannot check 'run'" in "\n".join(report["unknowns"])

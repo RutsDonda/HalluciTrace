@@ -77,6 +77,33 @@ showed the same 3 false alarms (practice-01 to 03).
 - **Practice results:** 9 of 9 caught and 3 of 11 false alarms before the fix; 9 of 9 and 0 of
   11 after it (`results/planted-practice.json`). No case was changed.
 
+## The bug found in review: real imports reported as invented
+
+A review on 2027-01-01 (at commit `fbdb382`, with a bare Python 3.12 virtual environment as
+`--python`) found that codecheck reported real modules as invented packages, as errors:
+
+| Import | Comes from | codecheck said |
+|---|---|---|
+| `mpl_toolkits` | matplotlib | unknown-package: `pypi.org/pypi/mpl-toolkits/json` returned 404 |
+| `pywt` | PyWavelets | unknown-package: 404 |
+| `_cffi_backend` | cffi | unknown-package: 404 |
+| `pyximport` | Cython | unknown-package: 404 |
+| `absl` | absl-py | empty-package: PyPI's `absl` exists but has no files |
+
+- **Cause:** when a module is not installed and its name is not in
+  `resources/import_names.json` (82 names), codecheck asks PyPI about the import name itself.
+  A 404 proves that no PyPI project has that name. It does not prove the import is invented,
+  because a module can come from a project with another name. The benchmark did not show this:
+  its real package cases are all installed or in the list.
+- **Fix:** for such an import name, a 404 or a project without files is now a **warning**,
+  with a message that says it is not proof. Exit code 0. It stays an **error** when the name
+  really is a PyPI name: a requirement in `requirements*.txt` or `pyproject.toml`, or an import
+  whose project codecheck knows (cv2 → opencv-python).
+- **Effect on the benchmark:** none on the numbers, since a case counts as caught by rule and
+  line. But the 50 invented packages are now caught as warnings, not errors. All 50 are
+  imports with unknown names, so on its own codecheck can no longer prove an invented import.
+  A larger list of import names would turn more of them back into errors.
+
 ## Every miss
 
 | Case | Code | Why it was missed |
