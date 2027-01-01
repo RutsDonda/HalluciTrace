@@ -83,7 +83,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/practice_04.py:1 error unknown-package: Package 'quickcsvreader' (needed by module 'quickcsvreader', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/practice_04.py:1 warning unknown-package: Package 'quickcsvreader' (needed by module 'quickcsvreader', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -93,7 +93,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/practice_05.py:1 error unknown-package: Package 'flask_easy_auth_lite' (needed by module 'flask_easy_auth_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/practice_05.py:1 warning unknown-package: Package 'flask_easy_auth_lite' (needed by module 'flask_easy_auth_lite', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -244,12 +244,12 @@
     "pyright": "1.1.414",
     "semgrep": "1.190.0",
     "pandas": "3.1.2",
-    "numpy": "2.5.5",
+    "numpy": "2.6.0",
     "requests": "2.34.2",
     "PyYAML": "6.0.5"
   },
-  "date": "2026-12-31T15:34:06+00:00",
-  "git_commit": "49d8c748d5e2a0488aa6d667827ecbe1faa3274b",
-  "codecheck_source": "E:\\project\\HalluciTrace\\.claude\\worktrees\\cli-diff\\src\\codecheck",
+  "date": "2027-01-01T11:11:54+00:00",
+  "git_commit": "dc95a23857602cd151b1832eda13620e3d054ddc-dirty",
+  "codecheck_source": "E:\\project\\HalluciTrace\\src\\codecheck",
   "offline": false
 }

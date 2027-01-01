@@ -18,10 +18,12 @@ One run of the 200 cases, saved in `results/planted.json`.
 | Cases marked unknown | 8 (`fake-arg-19`, `real-fn-16`, `real-fn-17`, `real-fn-18`, `real-fn-24`, `real-fn-26`, `real-fn-29`, `real-arg-20`) |
 | Checks that failed | 0 |
 
-Run on 2026-12-31T15:31:38Z from a clean checkout at commit `49d8c74`, with `codecheck` imported
-from that checkout's `src/` (both recorded in the results). Python 3.12.10 (as AGENTS.md asks),
-codecheck 0.1.0, jedi 0.20.2, ruff 0.17.8, pyright 1.1.414, semgrep 1.190.0, pandas 3.1.2,
-numpy 2.5.5, requests 2.34.2, PyYAML 6.0.5. PyPI was asked live.
+Run on 2027-01-01T11:09:21Z from a clean checkout at commit `dc95a23` (after the fix for the
+bug found in review, below), with `codecheck` imported from that checkout's `src/` (both
+recorded in the results). Python 3.12.10 (as AGENTS.md asks), codecheck 0.1.0, jedi 0.20.2,
+ruff 0.17.8, pyright 1.1.414, semgrep 1.190.0, pandas 3.1.2, numpy 2.6.0, requests 2.34.2,
+PyYAML 6.0.5. PyPI was asked live. The run before the fix (commit `49d8c74`, 2026-12-31, numpy
+2.5.5) gave the same result for every case.
 
 Earlier runs used Python 3.13.5 with the same 96 package versions (commits `5c10129` and
 `f06a79f`). Every case got the same result on both. The only change in any message is that 3.13

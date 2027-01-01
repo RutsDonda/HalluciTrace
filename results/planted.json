@@ -64,7 +64,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_01.py:1 error unknown-package: Package 'fastjsonparse' (needed by module 'fastjsonparse', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_01.py:1 warning unknown-package: Package 'fastjsonparse' (needed by module 'fastjsonparse', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -74,7 +74,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_02.py:1 error unknown-package: Package 'pandas_profiler_lite' (needed by module 'pandas_profiler_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_02.py:1 warning unknown-package: Package 'pandas_profiler_lite' (needed by module 'pandas_profiler_lite', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -84,7 +84,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_03.py:1 error unknown-package: Package 'numpyx_fast' (needed by module 'numpyx_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_03.py:1 warning unknown-package: Package 'numpyx_fast' (needed by module 'numpyx_fast', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -94,7 +94,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_04.py:2 error unknown-package: Package 'torchvision_utils_plus' (needed by module 'torchvision_utils_plus.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_04.py:2 warning unknown-package: Package 'torchvision_utils_plus' (needed by module 'torchvision_utils_plus.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -104,7 +104,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_05.py:2 error unknown-package: Package 'django_rest_helpers' (needed by module 'django_rest_helpers', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_05.py:2 warning unknown-package: Package 'django_rest_helpers' (needed by module 'django_rest_helpers', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -114,7 +114,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_06.py:1 error unknown-package: Package 'yamlconfigloader' (needed by module 'yamlconfigloader', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_06.py:1 warning unknown-package: Package 'yamlconfigloader' (needed by module 'yamlconfigloader', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -124,7 +124,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_07.py:1 error unknown-package: Package 'csvkit_fast' (needed by module 'csvkit_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_07.py:1 warning unknown-package: Package 'csvkit_fast' (needed by module 'csvkit_fast', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -134,7 +134,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_08.py:1 error unknown-package: Package 'sqlalchemy_autodoc' (needed by module 'sqlalchemy_autodoc', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_08.py:1 warning unknown-package: Package 'sqlalchemy_autodoc' (needed by module 'sqlalchemy_autodoc', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -144,7 +144,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_09.py:2 error unknown-package: Package 'aiohttp_retry_client' (needed by module 'aiohttp_retry_client.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_09.py:2 warning unknown-package: Package 'aiohttp_retry_client' (needed by module 'aiohttp_retry_client.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -154,7 +154,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_10.py:2 error unknown-package: Package 'pydantic_forms_lite' (needed by module 'pydantic_forms_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_10.py:2 warning unknown-package: Package 'pydantic_forms_lite' (needed by module 'pydantic_forms_lite', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -164,7 +164,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_11.py:1 error unknown-package: Package 'langchain_utils_extra' (needed by module 'langchain_utils_extra', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_11.py:1 warning unknown-package: Package 'langchain_utils_extra' (needed by module 'langchain_utils_extra', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -174,7 +174,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_12.py:1 error unknown-package: Package 'matplotlib_themes_pro' (needed by module 'matplotlib_themes_pro', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_12.py:1 warning unknown-package: Package 'matplotlib_themes_pro' (needed by module 'matplotlib_themes_pro', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -184,7 +184,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_13.py:1 error unknown-package: Package 'seaborn_styles_plus' (needed by module 'seaborn_styles_plus', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_13.py:1 warning unknown-package: Package 'seaborn_styles_plus' (needed by module 'seaborn_styles_plus', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -194,7 +194,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_14.py:2 error unknown-package: Package 'pytest_fixture_factory' (needed by module 'pytest_fixture_factory.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_14.py:2 warning unknown-package: Package 'pytest_fixture_factory' (needed by module 'pytest_fixture_factory.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -204,7 +204,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_15.py:2 error unknown-package: Package 'async_redis_cache' (needed by module 'async_redis_cache', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_15.py:2 warning unknown-package: Package 'async_redis_cache' (needed by module 'async_redis_cache', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -214,7 +214,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_16.py:1 error unknown-package: Package 'mongo_easy_orm' (needed by module 'mongo_easy_orm', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_16.py:1 warning unknown-package: Package 'mongo_easy_orm' (needed by module 'mongo_easy_orm', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -224,7 +224,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_17.py:1 error unknown-package: Package 'boto3_s3_helpers' (needed by module 'boto3_s3_helpers', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_17.py:1 warning unknown-package: Package 'boto3_s3_helpers' (needed by module 'boto3_s3_helpers', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -234,7 +234,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_18.py:1 error unknown-package: Package 'gcp_storage_client_lite' (needed by module 'gcp_storage_client_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_18.py:1 warning unknown-package: Package 'gcp_storage_client_lite' (needed by module 'gcp_storage_client_lite', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -244,7 +244,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_19.py:2 error unknown-package: Package 'azure_blob_simple' (needed by module 'azure_blob_simple.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_19.py:2 warning unknown-package: Package 'azure_blob_simple' (needed by module 'azure_blob_simple.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -254,7 +254,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_20.py:2 error unknown-package: Package 'dataframe_validator' (needed by module 'dataframe_validator', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_20.py:2 warning unknown-package: Package 'dataframe_validator' (needed by module 'dataframe_validator', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -264,7 +264,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_21.py:1 error unknown-package: Package 'jsonschema_lite' (needed by module 'jsonschema_lite', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_21.py:1 warning unknown-package: Package 'jsonschema_lite' (needed by module 'jsonschema_lite', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -274,7 +274,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_22.py:1 error unknown-package: Package 'xml_to_dict_fast' (needed by module 'xml_to_dict_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_22.py:1 warning unknown-package: Package 'xml_to_dict_fast' (needed by module 'xml_to_dict_fast', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -284,7 +284,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_23.py:1 error unknown-package: Package 'pdfminer_easy' (needed by module 'pdfminer_easy', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_23.py:1 warning unknown-package: Package 'pdfminer_easy' (needed by module 'pdfminer_easy', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -294,7 +294,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_24.py:2 error unknown-package: Package 'image_resize_tools' (needed by module 'image_resize_tools.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_24.py:2 warning unknown-package: Package 'image_resize_tools' (needed by module 'image_resize_tools.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -304,7 +304,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_25.py:2 error unknown-package: Package 'text_cleaner_nlp' (needed by module 'text_cleaner_nlp', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_25.py:2 warning unknown-package: Package 'text_cleaner_nlp' (needed by module 'text_cleaner_nlp', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -314,7 +314,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_26.py:1 error unknown-package: Package 'tokenize_utils_pro' (needed by module 'tokenize_utils_pro', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_26.py:1 warning unknown-package: Package 'tokenize_utils_pro' (needed by module 'tokenize_utils_pro', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -324,7 +324,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_27.py:1 error unknown-package: Package 'fuzzy_string_match_fast' (needed by module 'fuzzy_string_match_fast', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_27.py:1 warning unknown-package: Package 'fuzzy_string_match_fast' (needed by module 'fuzzy_string_match_fast', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -334,7 +334,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_28.py:1 error unknown-package: Package 'geo_distance_calc' (needed by module 'geo_distance_calc', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_28.py:1 warning unknown-package: Package 'geo_distance_calc' (needed by module 'geo_distance_calc', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -344,7 +344,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_29.py:2 error unknown-package: Package 'timezone_converter_utils' (needed by module 'timezone_converter_utils.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_29.py:2 warning unknown-package: Package 'timezone_converter_utils' (needed by module 'timezone_converter_utils.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -354,7 +354,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_30.py:2 error unknown-package: Package 'cron_schedule_parser' (needed by module 'cron_schedule_parser', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_30.py:2 warning unknown-package: Package 'cron_schedule_parser' (needed by module 'cron_schedule_parser', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -364,7 +364,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_31.py:1 error unknown-package: Package 'email_validator_pro' (needed by module 'email_validator_pro', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_31.py:1 warning unknown-package: Package 'email_validator_pro' (needed by module 'email_validator_pro', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -374,7 +374,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_32.py:1 error unknown-package: Package 'phone_number_format_utils' (needed by module 'phone_number_format_utils', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_32.py:1 warning unknown-package: Package 'phone_number_format_utils' (needed by module 'phone_number_format_utils', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -384,7 +384,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_33.py:1 error unknown-package: Package 'currency_convert_api' (needed by module 'currency_convert_api', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_33.py:1 warning unknown-package: Package 'currency_convert_api' (needed by module 'currency_convert_api', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -394,7 +394,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_34.py:2 error unknown-package: Package 'weather_api_client_py' (needed by module 'weather_api_client_py.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_34.py:2 warning unknown-package: Package 'weather_api_client_py' (needed by module 'weather_api_client_py.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -404,7 +404,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_35.py:2 error unknown-package: Package 'stock_price_fetcher' (needed by module 'stock_price_fetcher', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_35.py:2 warning unknown-package: Package 'stock_price_fetcher' (needed by module 'stock_price_fetcher', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -414,7 +414,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_36.py:1 error unknown-package: Package 'crypto_price_tracker_py' (needed by module 'crypto_price_tracker_py', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_36.py:1 warning unknown-package: Package 'crypto_price_tracker_py' (needed by module 'crypto_price_tracker_py', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -424,7 +424,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_37.py:1 error unknown-package: Package 'slack_notify_simple' (needed by module 'slack_notify_simple', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_37.py:1 warning unknown-package: Package 'slack_notify_simple' (needed by module 'slack_notify_simple', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -434,7 +434,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_38.py:1 error unknown-package: Package 'discord_bot_helpers' (needed by module 'discord_bot_helpers', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_38.py:1 warning unknown-package: Package 'discord_bot_helpers' (needed by module 'discord_bot_helpers', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -444,7 +444,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_39.py:2 error unknown-package: Package 'telegram_send_utils' (needed by module 'telegram_send_utils.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_39.py:2 warning unknown-package: Package 'telegram_send_utils' (needed by module 'telegram_send_utils.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -454,7 +454,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_40.py:2 error unknown-package: Package 'twilio_sms_helper' (needed by module 'twilio_sms_helper', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_40.py:2 warning unknown-package: Package 'twilio_sms_helper' (needed by module 'twilio_sms_helper', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -464,7 +464,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_41.py:1 error unknown-package: Package 'stripe_payment_utils' (needed by module 'stripe_payment_utils', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_41.py:1 warning unknown-package: Package 'stripe_payment_utils' (needed by module 'stripe_payment_utils', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -474,7 +474,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_42.py:1 error unknown-package: Package 'jwt_token_utils' (needed by module 'jwt_token_utils', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_42.py:1 warning unknown-package: Package 'jwt_token_utils' (needed by module 'jwt_token_utils', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -484,7 +484,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_43.py:1 error unknown-package: Package 'oauth2_client_simple' (needed by module 'oauth2_client_simple', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_43.py:1 warning unknown-package: Package 'oauth2_client_simple' (needed by module 'oauth2_client_simple', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -494,7 +494,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_44.py:2 error unknown-package: Package 'password_strength_meter_py' (needed by module 'password_strength_meter_py.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_44.py:2 warning unknown-package: Package 'password_strength_meter_py' (needed by module 'password_strength_meter_py.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -504,7 +504,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_45.py:2 error unknown-package: Package 'retry_decorator_plus' (needed by module 'retry_decorator_plus', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_45.py:2 warning unknown-package: Package 'retry_decorator_plus' (needed by module 'retry_decorator_plus', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -514,7 +514,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_46.py:1 error unknown-package: Package 'config_env_loader' (needed by module 'config_env_loader', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_46.py:1 warning unknown-package: Package 'config_env_loader' (needed by module 'config_env_loader', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -524,7 +524,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_47.py:1 error unknown-package: Package 'logging_json_formatter' (needed by module 'logging_json_formatter', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_47.py:1 warning unknown-package: Package 'logging_json_formatter' (needed by module 'logging_json_formatter', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -534,7 +534,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_48.py:1 error unknown-package: Package 'excel_report_writer' (needed by module 'excel_report_writer', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_48.py:1 warning unknown-package: Package 'excel_report_writer' (needed by module 'excel_report_writer', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -544,7 +544,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_49.py:2 error unknown-package: Package 'vector_db_lite' (needed by module 'vector_db_lite.core', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_49.py:2 warning unknown-package: Package 'vector_db_lite' (needed by module 'vector_db_lite.core', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -554,7 +554,7 @@
       "expected": "unknown-package",
       "status": "caught",
       "findings": [
-        "cases/fake_pkg_50.py:2 error unknown-package: Package 'embeddings_cache_py' (needed by module 'embeddings_cache_py', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know."
+        "cases/fake_pkg_50.py:2 warning unknown-package: Package 'embeddings_cache_py' (needed by module 'embeddings_cache_py', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets."
       ],
       "unknowns": []
     },
@@ -1896,12 +1896,12 @@
     "pyright": "1.1.414",
     "semgrep": "1.190.0",
     "pandas": "3.1.2",
-    "numpy": "2.5.5",
+    "numpy": "2.6.0",
     "requests": "2.34.2",
     "PyYAML": "6.0.5"
   },
-  "date": "2026-12-31T15:31:38+00:00",
-  "git_commit": "49d8c748d5e2a0488aa6d667827ecbe1faa3274b",
-  "codecheck_source": "E:\\project\\HalluciTrace\\.claude\\worktrees\\cli-diff\\src\\codecheck",
+  "date": "2027-01-01T11:09:21+00:00",
+  "git_commit": "dc95a23857602cd151b1832eda13620e3d054ddc",
+  "codecheck_source": "E:\\project\\HalluciTrace\\src\\codecheck",
   "offline": false
 }
