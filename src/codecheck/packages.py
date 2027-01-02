@@ -35,7 +35,10 @@ SITE_PATTERNS = (
     "lib64/python3*/site-packages",
 )
 MODULE_ENDINGS = ("py", "pyd", "so")
-CAVEAT = " The import may come from a package with a different name that codecheck does not know."
+CAVEAT = (
+    " This is a warning, not proof: the module may come from a package with a different name"
+    " that codecheck does not know, as pywt comes from PyWavelets."
+)
 NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?")
 # What may follow a name in a requirement: extras, a version, markers, or nothing.
 AFTER_NAME = re.compile(r"\s*(?:$|[\[(<>=!~;])")
@@ -70,9 +73,11 @@ class Answer:
 
 @dataclass(frozen=True)
 class Need:
-    """A package that one line needs. `where` and `caveat` finish the message.
+    """A package that one line needs. `where` finishes the message.
 
     `subject` is the name as the line writes it: the imported module, or the requirement.
+    `proven` is False when `package` is only the import name. A module can come from a
+    project with another name, so PyPI's answer for the import name proves nothing.
     """
 
     file: str
@@ -80,7 +85,7 @@ class Need:
     package: str
     subject: str
     where: str
-    caveat: str = ""
+    proven: bool = True
 
 
 def normalise(name: str) -> str:
@@ -253,7 +258,7 @@ def _need(file: str, item: Import) -> Need:
     top = item.module.split(".")[0]
     package = load_import_names().get(top)
     where = f"(needed by module {item.module!r}, which is not installed or in the repository)"
-    return Need(file, item.line, package or top, item.module, where, "" if package else CAVEAT)
+    return Need(file, item.line, package or top, item.module, where, package is not None)
 
 
 def site_packages(python: Path) -> tuple[Path, ...]:
@@ -437,12 +442,18 @@ def _judge(need: Need, pypi: PyPI) -> Finding | str | None:
         said += f" (answer cached at {answer.fetched.isoformat(timespec='seconds')})"
     subject = f"Package {need.package!r} {need.where}"
     if answer.status == 404:
-        message = f"{subject} does not exist on PyPI.{need.caveat}"
-        return _finding(need, "unknown-package", "error", message, said)
+        return _missing(need, "unknown-package", f"{subject} does not exist on PyPI.", said)
     if not answer.has_files:
         message = f"{subject} is on PyPI, but no release has any files, so it cannot be installed."
-        return _finding(need, "empty-package", "error", message, f"{said}; no release has files")
+        return _missing(need, "empty-package", message, f"{said}; no release has files")
     return _new_package(need, name, answer, said, pypi)
+
+
+def _missing(need: Need, rule: str, message: str, proof: str) -> Finding:
+    """An error when the name is a PyPI name; otherwise the answer proves nothing, so a warning."""
+    if need.proven:
+        return _finding(need, rule, "error", message, proof)
+    return _finding(need, rule, "warning", message + CAVEAT, proof)
 
 
 def _new_package(need: Need, name: str, answer: Answer, said: str, pypi: PyPI) -> Finding | None:

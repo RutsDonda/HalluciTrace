@@ -19,30 +19,30 @@ checks in parallel:
 
 | Check | Finds | Proof it gives |
 |---|---|---|
-| packages | imported or required packages that do not exist on PyPI, or have no files; very new, little-used packages (warning) | the PyPI address and its status |
+| packages | required packages (requirements files, `pyproject.toml`) that do not exist on PyPI, or have no files (error); imported modules that nothing installed or in the repository provides and whose name is no PyPI project, or one with no files (warning: a module can come from a package with another name, as `pywt` comes from PyWavelets, unless codecheck knows that name); very new, little-used packages (warning) | the PyPI address and its status |
 | functions | called functions and keyword arguments that do not exist (Jedi) | library and version, the object's full name, the real signature |
 | ruff | undefined names (error), unused names (warning) | Ruff's code and position |
 | pyright | type errors, apart from missing imports | Pyright's version, rule and position |
 | semgrep | SQL built from strings, `shell=True` with a built command, `eval`/`exec` on input, `yaml.load` without a safe loader (`src/codecheck/rules/python.yml`) | the rule and the matched line |
 
 When two checks report the same problem (same file, line and name), they are shown once with
-every proof. Example output, from a real run on a three-line change:
+every proof. Example output, from a real run on a new ten-line file:
 
 ```text
-app.py:4: error: unknown-package (packages)
-    Package 'fastjsonparse_codecheck_demo' (needed by module 'fastjsonparse_codecheck_demo', which is not installed or in the repository) does not exist on PyPI. The import may come from a package with a different name that codecheck does not know.
-    proof: GET https://pypi.org/pypi/fastjsonparse-codecheck-demo/json returned 404
-
 app.py:8: error: unknown-function (functions)
     module json has no attribute 'parse'.
-    proof: functions/unknown-function: Python 3.13.5 standard library; Jedi lists 22 members of module json, and 'parse' is not one of them
+    proof: functions/unknown-function: Python 3.12.10 standard library; Jedi lists 22 members of module json, and 'parse' is not one of them
            pyright/reportAttributeAccessIssue: pyright 1.1.414 reported reportAttributeAccessIssue at app.py:8:10: "parse" is not a known attribute of module "json"
 
 app.py:9: error: sql-built-from-strings (semgrep)
     The SQL passed to execute() is built from strings, so values can change the query (SQL injection). Pass the values as parameters instead.
     proof: semgrep 1.190.0 rule sql-built-from-strings (python.yml) matched app.py:9:5: conn.execute("SELECT * FROM users WHERE name = '" + name + "'")
 
-Findings: 3 (3 errors, 0 warnings). Could not be checked: 1. Checks failed: 0. Time: 7.2 s.
+app.py:4: warning: unknown-package (packages)
+    Package 'fastjsonparse_codecheck_demo' (needed by module 'fastjsonparse_codecheck_demo', which is not installed or in the repository) does not exist on PyPI. This is a warning, not proof: the module may come from a package with a different name that codecheck does not know, as pywt comes from PyWavelets.
+    proof: GET https://pypi.org/pypi/fastjsonparse-codecheck-demo/json returned 404
+
+Findings: 3 (2 errors, 1 warning). Could not be checked: 1. Checks failed: 0. Time: 5.2 s.
 ```
 
 "Could not be checked" counts calls and names a check could not decide. They are never reported

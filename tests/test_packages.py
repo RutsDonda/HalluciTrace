@@ -195,7 +195,7 @@ def test_known_import_name_is_checked_under_its_package_name(
     assert fetch.calls == [url("pyyaml")]
 
 
-def test_unknown_package_is_an_error_with_address_and_status_as_proof(
+def test_unknown_import_name_is_a_warning_with_address_and_status_as_proof(
     tmp_path: Path, repo: Path, python: Path
 ) -> None:
     pypi, fetch = make_pypi(tmp_path, {url("fakelib"): MISSING})
@@ -207,7 +207,8 @@ def test_unknown_package_is_an_error_with_address_and_status_as_proof(
     ]
     finding = result.findings[0]
     assert finding.check == "packages"
-    assert (finding.rule, finding.severity) == ("unknown-package", "error")
+    # A 404 for an import name proves nothing: pywt, for one, comes from PyWavelets.
+    assert (finding.rule, finding.severity) == ("unknown-package", "warning")
     assert url("fakelib") in finding.proof and "404" in finding.proof
     assert "'fakelib'" in finding.message and CAVEAT in finding.message
     # The subject is the module as written, the name Ruff and Pyright also quote.
@@ -216,21 +217,32 @@ def test_unknown_package_is_an_error_with_address_and_status_as_proof(
     assert fetch.calls == [url("fakelib")]  # asked once for both imports
 
 
-def test_known_import_name_has_no_different_name_caveat(
+def test_known_import_name_with_404_is_an_error_without_caveat(
     tmp_path: Path, repo: Path, python: Path
 ) -> None:
     pypi, _ = make_pypi(tmp_path, {url("opencv-python"): MISSING})
     result = check_imports("app.py", [Import("cv2", 1, False)], repo, python, pypi)
     (finding,) = result.findings
+    assert finding.severity == "error"
     assert "'opencv-python'" in finding.message and CAVEAT not in finding.message
 
 
-def test_package_with_no_files_is_an_error(tmp_path: Path, repo: Path, python: Path) -> None:
+def test_import_name_with_no_files_is_a_warning(tmp_path: Path, repo: Path, python: Path) -> None:
+    # PyPI's "absl" has no files, but `import absl` works: it comes from absl-py.
     pypi, _ = make_pypi(tmp_path, {url("fakelib"): EMPTY})
     result = check_imports("app.py", [Import("fakelib", 1, False)], repo, python, pypi)
     (finding,) = result.findings
-    assert (finding.rule, finding.severity) == ("empty-package", "error")
+    assert (finding.rule, finding.severity) == ("empty-package", "warning")
     assert url("fakelib") in finding.proof and "200" in finding.proof
+    assert CAVEAT in finding.message
+
+
+def test_required_package_with_no_files_is_an_error(tmp_path: Path) -> None:
+    pypi, _ = make_pypi(tmp_path, {url("fakelib"): EMPTY})
+    result = check_requirements("requirements.txt", "fakelib\n", {1}, pypi)
+    (finding,) = result.findings
+    assert (finding.rule, finding.severity) == ("empty-package", "error")
+    assert CAVEAT not in finding.message
 
 
 def test_new_package_outside_the_top_list_is_a_warning(
@@ -350,6 +362,7 @@ def test_requirements_check_only_added_lines_even_if_installed(tmp_path: Path) -
     result = check_requirements("requirements.txt", REQUIREMENTS, set(range(1, 10)), pypi)
     (finding,) = result.findings
     assert (finding.rule, finding.line, finding.file) == ("unknown-package", 2, "requirements.txt")
+    assert finding.severity == "error"  # a requirement is a PyPI name, so a 404 is proof
     assert finding.subject == "fakelib"
     assert CAVEAT not in finding.message
     assert fetch.calls == [url("requests"), url("fakelib")]  # line 10 did not change
